@@ -49,11 +49,11 @@
       z-index: 40;
       background-color: rgba(251, 246, 238, 0.96);
       border-bottom: 1px solid #e3d3bc;
-      padding: 8px 14px;
+      padding: 6px 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       transform: translateY(-100%);
       opacity: 0;
       transition: transform 0.22s ease, opacity 0.22s ease;
@@ -68,9 +68,9 @@
 
     .sticky-mini-badge {
       flex-shrink: 0;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background-color: #efe4d2;
       color: #6e5e4f;
@@ -78,8 +78,8 @@
 
     .sticky-mini-text {
       margin: 0;
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 11.5px;
+      line-height: 1.35;
       font-weight: 600;
       color: #54463b;
       overflow: hidden;
@@ -94,12 +94,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 10px 24px;
+      padding: 8px 8px 14px;
     }
 
     @media (min-width: 640px) {
       .page-wrap {
-        padding: 24px 20px;
+        padding: 20px;
       }
     }
 
@@ -109,21 +109,33 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .main-col {
+        gap: 12px;
+      }
     }
 
     .card {
       background-color: rgba(251, 246, 238, 0.94);
       border: 1px solid #e7dac6;
-      border-radius: 24px;
+      border-radius: 20px;
       box-shadow: 0 8px 24px -10px rgba(122, 102, 82, 0.14);
     }
 
+    @media (min-width: 640px) {
+      .card {
+        border-radius: 24px;
+      }
+    }
+
     .header-card {
-      padding: 12px 16px;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
     }
 
     @media (min-width: 640px) {
@@ -132,6 +144,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 12px 20px;
+        gap: 10px;
       }
     }
 
@@ -139,24 +152,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     @media (min-width: 640px) {
       .brand-row {
         justify-content: flex-start;
+        gap: 10px;
       }
     }
 
     .brand-title-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       background-color: #d99b66;
       display: inline-block;
@@ -164,14 +178,20 @@
 
     .brand-title {
       margin: 0;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: #5c4f45;
     }
 
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 15px;
+      }
+    }
+
     .time-badge {
-      font-size: 12px;
-      padding: 3px 10px;
+      font-size: 11px;
+      padding: 2px 8px;
       border-radius: 999px;
       background-color: #efe4d2;
       color: #786655;
@@ -182,7 +202,13 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .time-nav {
+        gap: 6px;
+      }
     }
 
     .gentle-btn {
@@ -200,13 +226,20 @@
     }
 
     .time-btn {
-      font-size: 12px;
-      padding: 6px 10px;
+      font-size: 11px;
+      padding: 4px 8px;
       border-radius: 999px;
       font-weight: 600;
       border: 1px solid #e5d5be;
       background-color: #fffdf9;
       color: #756454;
+    }
+
+    @media (min-width: 640px) {
+      .time-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
     }
 
     .time-btn:hover {
@@ -223,8 +256,9 @@
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      min-height: 350px;
-      border-radius: 24px;
+      min-height: 270px;
+      max-height: 410px;
+      border-radius: 20px;
       overflow: hidden;
       border: 1px solid #e3d3bc;
       background-color: #f7efe2;
@@ -233,78 +267,104 @@
 
     @media (min-width: 640px) {
       .room-stage {
-        aspect-ratio: 16 / 11;
-        min-height: 360px;
+        aspect-ratio: 16 / 10;
+        min-height: 350px;
+        max-height: 460px;
+        border-radius: 24px;
       }
     }
 
+    /* 猫の下（おへや下部）から上へ向かってふわっと出る吹き出し */
     .speech-bubble-wrap {
       position: absolute;
-      top: 48px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 20;
+      z-index: 22;
       width: 92%;
-      max-width: 440px;
-      pointer-events: none;
+      max-width: 450px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      transition: opacity 0.2s ease, transform 0.22s ease;
     }
 
-    @media (min-width: 640px) {
-      .speech-bubble-wrap {
-        top: 14px;
-        width: 90%;
-      }
+    .speech-bubble-wrap.is-hidden {
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      pointer-events: none;
     }
 
     .speech-bubble {
       position: relative;
-      background-color: rgba(255, 253, 249, 0.96);
+      background-color: rgba(255, 253, 249, 0.97);
       border: 1px solid #e5d4bc;
-      border-radius: 18px;
-      padding: 9px 14px;
+      border-radius: 16px;
+      padding: 8px 28px 8px 12px;
       text-align: center;
-      box-shadow: 0 6px 18px -6px rgba(107, 88, 70, 0.16);
+      box-shadow: 0 6px 18px -6px rgba(107, 88, 70, 0.18);
+      cursor: pointer;
     }
 
     @media (min-width: 640px) {
       .speech-bubble {
-        padding: 10px 16px;
+        border-radius: 18px;
+        padding: 9px 32px 9px 14px;
       }
+    }
+
+    .speech-tail-up {
+      display: block;
+      width: 11px;
+      height: 11px;
+      background-color: rgba(255, 253, 249, 0.97);
+      border-left: 1px solid #e5d4bc;
+      border-top: 1px solid #e5d4bc;
+      transform: rotate(45deg);
+      margin: -14px auto 4px;
+    }
+
+    .speech-close-btn {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid #e4d4bd;
+      background-color: #faf3e8;
+      color: #7c6a58;
+      font-size: 11px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .speech-close-btn:hover {
+      background-color: #f0e2cd;
     }
 
     .speech-text {
       margin: 0;
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.45;
       color: #54463b;
       font-weight: 600;
     }
 
     @media (min-width: 640px) {
       .speech-text {
-        font-size: 14px;
-        line-height: 1.55;
+        font-size: 13.5px;
+        line-height: 1.5;
       }
     }
 
-    .speech-tail {
-      display: block;
-      width: 12px;
-      height: 12px;
-      background-color: rgba(255, 253, 249, 0.96);
-      border-right: 1px solid #e5d4bc;
-      border-bottom: 1px solid #e5d4bc;
-      transform: rotate(45deg);
-      margin: -6px auto -15px;
-    }
-
-    @keyframes bubbleFloatIn {
+    @keyframes bubbleRiseIn {
       0% {
         opacity: 0;
-        transform: translateY(8px) scale(0.96);
+        transform: translateY(10px) scale(0.96);
       }
       100% {
         opacity: 1;
@@ -313,7 +373,7 @@
     }
 
     .speech-bubble-enter {
-      animation: bubbleFloatIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: bubbleRiseIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .mood-badge {
@@ -323,12 +383,12 @@
       z-index: 15;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background-color: rgba(251, 246, 238, 0.9);
       border: 1px solid #e7d8c2;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
+      padding: 3px 9px;
+      font-size: 11px;
       color: #6e5e4f;
       font-weight: 600;
     }
@@ -338,12 +398,13 @@
         top: 12px;
         left: 12px;
         font-size: 12px;
+        padding: 4px 10px;
       }
     }
 
     .mood-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       background-color: #c99b6b;
       display: inline-block;
@@ -360,8 +421,8 @@
       background-color: rgba(251, 246, 238, 0.94);
       border: 1px solid #e2d1b8;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
+      padding: 3px 9px;
+      font-size: 11px;
       color: #675748;
       font-weight: 600;
     }
@@ -371,6 +432,7 @@
         top: 12px;
         right: 12px;
         font-size: 12px;
+        padding: 4px 10px;
       }
     }
 
@@ -417,36 +479,53 @@
     .touch-effect-item {
       position: absolute;
       pointer-events: none;
-      font-size: 18px;
+      font-size: 17px;
       animation: effectRise 1.15s ease-out forwards;
       z-index: 25;
     }
 
     .talk-card {
-      padding: 14px;
+      padding: 8px 10px;
+    }
+
+    @media (min-width: 640px) {
+      .talk-card {
+        padding: 12px 14px;
+      }
     }
 
     .talk-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
     }
 
     @media (min-width: 640px) {
       .talk-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
       }
     }
 
     .talk-btn {
       background-color: #fffdf9;
       border: 1px solid #e3d2b9;
-      border-radius: 16px;
-      padding: 10px 12px;
-      font-size: 13px;
+      border-radius: 13px;
+      padding: 7px 8px;
+      font-size: 11px;
+      line-height: 1.3;
       font-weight: 600;
       color: #5c4f45;
       text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .talk-btn {
+        border-radius: 16px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.4;
+      }
     }
 
     .talk-btn:hover {
@@ -471,19 +550,26 @@
     }
 
     .moya-card {
-      padding: 14px;
+      padding: 8px 10px;
+    }
+
+    @media (min-width: 640px) {
+      .moya-card {
+        padding: 12px 14px;
+      }
     }
 
     .moya-form {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     @media (min-width: 640px) {
       .moya-form {
         flex-direction: row;
         align-items: center;
+        gap: 8px;
       }
     }
 
@@ -496,11 +582,19 @@
       width: 100%;
       background-color: #fffdf9;
       border: 1px solid #e3d2b9;
-      border-radius: 16px;
-      padding: 10px 14px;
-      font-size: 13px;
+      border-radius: 13px;
+      padding: 7px 11px;
+      font-size: 11.5px;
       font-family: inherit;
       color: #5c4f45;
+    }
+
+    @media (min-width: 640px) {
+      .moya-input {
+        border-radius: 16px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
     }
 
     .moya-input::placeholder {
@@ -513,9 +607,17 @@
       border: 1px solid #d6b687;
       color: #53453a;
       font-weight: 700;
-      font-size: 13px;
-      border-radius: 16px;
-      padding: 10px 16px;
+      font-size: 11.5px;
+      border-radius: 13px;
+      padding: 7px 12px;
+    }
+
+    @media (min-width: 640px) {
+      .moya-submit-btn {
+        border-radius: 16px;
+        padding: 10px 16px;
+        font-size: 13px;
+      }
     }
 
     .moya-submit-btn:hover {
@@ -541,9 +643,9 @@
     .footer-note {
       width: 100%;
       max-width: 720px;
-      margin: 12px auto 0;
+      margin: 8px auto 0;
       text-align: center;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #8f7e6d;
     }
   </style>
@@ -576,15 +678,6 @@
       </header>
 
       <section id="room-stage" aria-label="猫がいるお部屋" class="room-stage">
-        <div id="speech-bubble-wrap" class="speech-bubble-wrap">
-          <div id="speech-bubble" class="speech-bubble speech-bubble-enter">
-            <p id="speech-text" class="speech-text">
-              にゃあ…かみゆ、ゆっくりしに来たにゃあ。
-            </p>
-            <span class="speech-tail"></span>
-          </div>
-        </div>
-
         <div class="mood-badge">
           <span id="mood-dot" class="mood-dot"></span>
           <span id="mood-label">まったり</span>
@@ -640,24 +733,24 @@
             </linearGradient>
           </defs>
 
-          <rect x="0" y="0" width="800" height="375" fill="url(#wallGrad)" class="svg-smooth" />
+          <rect x="0" y="0" width="800" height="360" fill="url(#wallGrad)" class="svg-smooth" />
 
           <g id="window-group">
-            <rect x="445" y="64" width="265" height="225" rx="22" fill="url(#skyGrad)" class="svg-smooth" />
+            <rect x="445" y="54" width="265" height="220" rx="22" fill="url(#skyGrad)" class="svg-smooth" />
             <g id="sky-celestials" class="svg-smooth"></g>
             <path
               id="distant-hill"
-              d="M445 256 Q510 220 578 244 T710 232 L710 289 L445 289 Z"
+              d="M445 244 Q510 208 578 232 T710 220 L710 274 L445 274 Z"
               fill="#decbb2"
               opacity="0.65"
               class="svg-smooth"
             />
-            <rect x="445" y="64" width="265" height="225" rx="22" fill="none" stroke="#d5be9e" stroke-width="10" />
-            <line x1="578" y1="64" x2="578" y2="289" stroke="#d5be9e" stroke-width="7" />
-            <line x1="445" y1="174" x2="710" y2="174" stroke="#d5be9e" stroke-width="7" />
-            <rect x="434" y="285" width="287" height="14" rx="7" fill="#dec6a5" />
+            <rect x="445" y="54" width="265" height="220" rx="22" fill="none" stroke="#d5be9e" stroke-width="10" />
+            <line x1="578" y1="54" x2="578" y2="274" stroke="#d5be9e" stroke-width="7" />
+            <line x1="445" y1="164" x2="710" y2="164" stroke="#d5be9e" stroke-width="7" />
+            <rect x="434" y="270" width="287" height="14" rx="7" fill="#dec6a5" />
 
-            <g transform="translate(476, 248)">
+            <g transform="translate(476, 234)">
               <path d="M8 22 L34 22 L30 36 L12 36 Z" fill="#d49b72" />
               <rect x="6" y="18" width="30" height="5" rx="2.5" fill="#deaa82" />
               <path d="M21 18 Q13 6 8 10 Q15 16 21 18 Z" fill="#9fb899" />
@@ -666,34 +759,34 @@
             </g>
           </g>
 
-          <polygon id="sunbeam-poly" points="455,75 705,75 760,445 310,445" fill="url(#sunbeamGrad)" class="svg-smooth" />
+          <polygon id="sunbeam-poly" points="455,65 705,65 760,415 310,415" fill="url(#sunbeamGrad)" class="svg-smooth" />
           <rect id="night-overlay" x="0" y="0" width="800" height="560" fill="#272438" opacity="0" pointer-events="none" class="svg-smooth" />
           <rect id="evening-overlay" x="0" y="0" width="800" height="560" fill="#e89a64" opacity="0" pointer-events="none" class="svg-smooth" />
 
-          <rect x="0" y="370" width="800" height="190" fill="url(#floorGrad)" class="svg-smooth" />
-          <rect x="0" y="364" width="800" height="10" fill="#e7d7be" />
+          <rect x="0" y="354" width="800" height="206" fill="url(#floorGrad)" class="svg-smooth" />
+          <rect x="0" y="348" width="800" height="10" fill="#e7d7be" />
 
           <g id="room-props">
-            <rect x="55" y="136" width="142" height="10" rx="5" fill="#d8c0a0" />
-            <path d="M74 146 L74 164 M176 146 L176 164" stroke="#cbb08e" stroke-width="5" stroke-linecap="round" />
-            <rect x="76" y="108" width="36" height="28" rx="6" fill="#f7e6d2" stroke="#d8be9f" stroke-width="2" />
-            <path d="M112 114 Q122 114 122 122 Q122 130 112 130" fill="none" stroke="#d8be9f" stroke-width="2.5" stroke-linecap="round" />
-            <rect x="126" y="114" width="16" height="22" rx="3" fill="#c9b49c" />
-            <rect x="144" y="118" width="15" height="18" rx="3" fill="#d9a982" />
+            <rect x="55" y="128" width="142" height="10" rx="5" fill="#d8c0a0" />
+            <path d="M74 138 L74 156 M176 138 L176 156" stroke="#cbb08e" stroke-width="5" stroke-linecap="round" />
+            <rect x="76" y="100" width="36" height="28" rx="6" fill="#f7e6d2" stroke="#d8be9f" stroke-width="2" />
+            <path d="M112 106 Q122 106 122 114 Q122 122 112 122" fill="none" stroke="#d8be9f" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="126" y="106" width="16" height="22" rx="3" fill="#c9b49c" />
+            <rect x="144" y="110" width="15" height="18" rx="3" fill="#d9a982" />
 
-            <ellipse cx="145" cy="408" rx="68" ry="24" fill="#e5c8a3" />
-            <ellipse cx="145" cy="402" rx="64" ry="20" fill="#f2dfc4" />
-            <circle cx="145" cy="402" r="5" fill="#d7b68e" />
+            <ellipse cx="145" cy="392" rx="68" ry="24" fill="#e5c8a3" />
+            <ellipse cx="145" cy="386" rx="64" ry="20" fill="#f2dfc4" />
+            <circle cx="145" cy="386" r="5" fill="#d7b68e" />
           </g>
 
           <g id="rug-group">
-            <ellipse cx="420" cy="452" rx="255" ry="62" fill="#c9b193" opacity="0.35" />
-            <ellipse cx="420" cy="446" rx="248" ry="56" fill="url(#rugGrad)" stroke="#e4d2b7" stroke-width="3" />
-            <ellipse cx="420" cy="446" rx="218" ry="44" fill="none" stroke="#eadac0" stroke-width="2" stroke-dasharray="10 8" />
+            <ellipse cx="420" cy="414" rx="255" ry="56" fill="#c9b193" opacity="0.35" />
+            <ellipse cx="420" cy="408" rx="248" ry="50" fill="url(#rugGrad)" stroke="#e4d2b7" stroke-width="3" />
+            <ellipse cx="420" cy="408" rx="218" ry="39" fill="none" stroke="#eadac0" stroke-width="2" stroke-dasharray="10 8" />
           </g>
 
           <g id="action-props" class="svg-smooth">
-            <g id="prop-bowl" transform="translate(525, 430)" opacity="0" class="svg-smooth">
+            <g id="prop-bowl" transform="translate(525, 396)" opacity="0" class="svg-smooth">
               <ellipse cx="28" cy="24" rx="28" ry="10" fill="#d8be9e" />
               <path d="M2 12 Q2 25 28 25 Q54 25 54 12 Z" fill="#f7ead7" stroke="#d5b895" stroke-width="2" />
               <ellipse cx="28" cy="12" rx="26" ry="7" fill="#e8cfa8" />
@@ -703,14 +796,14 @@
               <circle cx="25" cy="14" r="2.8" fill="#c88a55" />
             </g>
 
-            <g id="prop-toy" transform="translate(545, 431)" opacity="0" class="svg-smooth">
+            <g id="prop-toy" transform="translate(545, 397)" opacity="0" class="svg-smooth">
               <ellipse cx="0" cy="26" rx="18" ry="6" fill="#c8b092" opacity="0.45" />
               <circle cx="0" cy="10" r="16" fill="#e69d73" stroke="#cf8258" stroke-width="2" />
               <path d="M-12 2 Q0 12 12 2" fill="none" stroke="#fff5e6" stroke-width="2.2" stroke-linecap="round" />
               <path d="M-10 18 Q2 8 13 17" fill="none" stroke="#fff5e6" stroke-width="2.2" stroke-linecap="round" />
             </g>
 
-            <g id="prop-zzz" transform="translate(476, 216)" opacity="0" class="svg-smooth">
+            <g id="prop-zzz" transform="translate(476, 198)" opacity="0" class="svg-smooth">
               <text x="0" y="0" fill="#8b7662" font-size="18" font-weight="700">z</text>
               <text x="15" y="-14" fill="#8b7662" font-size="22" font-weight="700">z</text>
               <text x="33" y="-30" fill="#8b7662" font-size="25" font-weight="700">Z</text>
@@ -718,9 +811,9 @@
           </g>
 
           <g id="cat-interactive" role="button" tabindex="-1" aria-label="猫をなでる">
-            <ellipse cx="400" cy="462" rx="92" ry="18" fill="#c7ae8f" opacity="0.48" />
+            <ellipse cx="400" cy="422" rx="92" ry="16" fill="#c7ae8f" opacity="0.48" />
 
-            <g id="cat-motion-root" transform="translate(400, 391)">
+            <g id="cat-motion-root" transform="translate(400, 355)">
               <path
                 id="cat-tail"
                 d="M 42 40 C 88 44, 114 14, 100 -14 C 92 -28, 78 -22, 84 -8 C 88 2, 74 20, 40 24 Z"
@@ -911,11 +1004,21 @@
             </g>
           </g>
 
-          <g transform="translate(650, 450)">
+          <g transform="translate(650, 412)">
             <ellipse cx="42" cy="22" rx="54" ry="20" fill="#d9be9c" />
             <ellipse cx="42" cy="17" rx="50" ry="17" fill="#efe0ca" />
           </g>
         </svg>
+
+        <div id="speech-bubble-wrap" class="speech-bubble-wrap">
+          <div id="speech-bubble" class="speech-bubble speech-bubble-enter" title="タップでセリフを閉じる">
+            <span class="speech-tail-up"></span>
+            <button id="btn-close-bubble" type="button" aria-label="セリフを閉じる" class="speech-close-btn gentle-btn">×</button>
+            <p id="speech-text" class="speech-text">
+              にゃあ…かみゆ、ゆっくりしに来たにゃあ。
+            </p>
+          </div>
+        </div>
 
         <div id="touch-effects-layer" class="touch-effects-layer"></div>
       </section>
@@ -1000,7 +1103,9 @@
         stickyMiniText: document.getElementById('sticky-mini-text'),
         timeStatusLabel: document.getElementById('time-status-label'),
         timeButtons: Array.from(document.querySelectorAll('.time-btn')),
+        speechBubbleWrap: document.getElementById('speech-bubble-wrap'),
         speechBubble: document.getElementById('speech-bubble'),
+        btnCloseBubble: document.getElementById('btn-close-bubble'),
         speechText: document.getElementById('speech-text'),
         moodDot: document.getElementById('mood-dot'),
         moodLabel: document.getElementById('mood-label'),
@@ -1555,10 +1660,20 @@
         ]
       };
 
+      function showBubble() {
+        if (!els.speechBubbleWrap) return;
+        els.speechBubbleWrap.classList.remove('is-hidden');
+      }
+
+      function hideBubble() {
+        if (!els.speechBubbleWrap) return;
+        els.speechBubbleWrap.classList.add('is-hidden');
+      }
+
       function syncStickyMiniBar() {
         if (!els.stickyMiniBar || !els.roomStage) return;
         const rect = els.roomStage.getBoundingClientRect();
-        const shouldShow = rect.bottom < 56;
+        const shouldShow = rect.bottom < 48;
         els.stickyMiniBar.classList.toggle('is-visible', shouldShow);
       }
 
@@ -1575,12 +1690,14 @@
       }
 
       function say(text) {
-        if (!els.speechText || !els.speechBubble) return;
-        els.speechText.textContent = text;
+        showBubble();
+        if (els.speechText && els.speechBubble) {
+          els.speechText.textContent = text;
+          els.speechBubble.classList.remove('speech-bubble-enter');
+          void els.speechBubble.offsetWidth;
+          els.speechBubble.classList.add('speech-bubble-enter');
+        }
         if (els.stickyMiniText) els.stickyMiniText.textContent = text;
-        els.speechBubble.classList.remove('speech-bubble-enter');
-        void els.speechBubble.offsetWidth;
-        els.speechBubble.classList.add('speech-bubble-enter');
       }
 
       function detectPeriodFromClock() {
@@ -1635,10 +1752,10 @@
             { offset: '100%', color: '#efe2ce' }
           ];
           celestialsHtml = `
-            <circle cx="515" cy="116" r="24" fill="#f7c873" opacity="0.9" />
-            <circle cx="515" cy="116" r="32" fill="#f9d896" opacity="0.35" />
-            <ellipse cx="642" cy="110" rx="28" ry="10" fill="#ffffff" opacity="0.72" />
-            <ellipse cx="659" cy="112" rx="20" ry="8" fill="#ffffff" opacity="0.72" />
+            <circle cx="515" cy="108" r="24" fill="#f7c873" opacity="0.9" />
+            <circle cx="515" cy="108" r="32" fill="#f9d896" opacity="0.35" />
+            <ellipse cx="642" cy="102" rx="28" ry="10" fill="#ffffff" opacity="0.72" />
+            <ellipse cx="659" cy="104" rx="20" ry="8" fill="#ffffff" opacity="0.72" />
           `;
           hillColor = '#d8c8ae';
           beamColor = '#fff1c7';
@@ -1654,10 +1771,10 @@
             { offset: '100%', color: '#f1e5d2' }
           ];
           celestialsHtml = `
-            <circle cx="662" cy="102" r="22" fill="#f8d27a" opacity="0.88" />
-            <ellipse cx="520" cy="108" rx="34" ry="12" fill="#ffffff" opacity="0.85" />
-            <ellipse cx="542" cy="110" rx="24" ry="9" fill="#ffffff" opacity="0.85" />
-            <ellipse cx="615" cy="138" rx="24" ry="8" fill="#ffffff" opacity="0.7" />
+            <circle cx="662" cy="94" r="22" fill="#f8d27a" opacity="0.88" />
+            <ellipse cx="520" cy="100" rx="34" ry="12" fill="#ffffff" opacity="0.85" />
+            <ellipse cx="542" cy="102" rx="24" ry="9" fill="#ffffff" opacity="0.85" />
+            <ellipse cx="615" cy="130" rx="24" ry="8" fill="#ffffff" opacity="0.7" />
           `;
           hillColor = '#c5d4c2';
           beamColor = '#fff8df';
@@ -1673,9 +1790,9 @@
             { offset: '100%', color: '#e8d2b6' }
           ];
           celestialsHtml = `
-            <circle cx="545" cy="192" r="28" fill="#f29b68" opacity="0.85" />
-            <circle cx="545" cy="192" r="38" fill="#f7b786" opacity="0.35" />
-            <ellipse cx="645" cy="122" rx="30" ry="9" fill="#fce0c5" opacity="0.75" />
+            <circle cx="545" cy="184" r="28" fill="#f29b68" opacity="0.85" />
+            <circle cx="545" cy="184" r="38" fill="#f7b786" opacity="0.35" />
+            <ellipse cx="645" cy="114" rx="30" ry="9" fill="#fce0c5" opacity="0.75" />
           `;
           hillColor = '#b99687';
           beamColor = '#ffbe88';
@@ -1692,12 +1809,12 @@
             { offset: '100%', color: '#cfc3b4' }
           ];
           celestialsHtml = `
-            <circle cx="652" cy="112" r="21" fill="#fff2cc" opacity="0.95" />
-            <circle cx="660" cy="107" r="18" fill="#464f75" opacity="0.9" />
-            <circle cx="505" cy="96" r="2.2" fill="#fff6d6" opacity="0.85" />
-            <circle cx="548" cy="130" r="1.8" fill="#fff6d6" opacity="0.75" />
-            <circle cx="612" cy="146" r="2.4" fill="#fff6d6" opacity="0.8" />
-            <circle cx="486" cy="150" r="1.6" fill="#fff6d6" opacity="0.7" />
+            <circle cx="652" cy="104" r="21" fill="#fff2cc" opacity="0.95" />
+            <circle cx="660" cy="99" r="18" fill="#464f75" opacity="0.9" />
+            <circle cx="505" cy="88" r="2.2" fill="#fff6d6" opacity="0.85" />
+            <circle cx="548" cy="122" r="1.8" fill="#fff6d6" opacity="0.75" />
+            <circle cx="612" cy="138" r="2.4" fill="#fff6d6" opacity="0.8" />
+            <circle cx="486" cy="142" r="1.6" fill="#fff6d6" opacity="0.7" />
           `;
           hillColor = '#4a5273';
           beamColor = '#d8e0ff';
@@ -1714,13 +1831,13 @@
             { offset: '100%', color: '#bfb4a7' }
           ];
           celestialsHtml = `
-            <circle cx="648" cy="114" r="19" fill="#f5e9c6" opacity="0.86" />
-            <circle cx="655" cy="110" r="16" fill="#2e3452" opacity="0.92" />
-            <circle cx="495" cy="94" r="1.8" fill="#f7eed2" opacity="0.7" />
-            <circle cx="534" cy="118" r="2.2" fill="#f7eed2" opacity="0.8" />
-            <circle cx="566" cy="90" r="1.5" fill="#f7eed2" opacity="0.65" />
-            <circle cx="604" cy="154" r="1.8" fill="#f7eed2" opacity="0.75" />
-            <circle cx="482" cy="140" r="1.5" fill="#f7eed2" opacity="0.65" />
+            <circle cx="648" cy="106" r="19" fill="#f5e9c6" opacity="0.86" />
+            <circle cx="655" cy="102" r="16" fill="#2e3452" opacity="0.92" />
+            <circle cx="495" cy="86" r="1.8" fill="#f7eed2" opacity="0.7" />
+            <circle cx="534" cy="110" r="2.2" fill="#f7eed2" opacity="0.8" />
+            <circle cx="566" cy="82" r="1.5" fill="#f7eed2" opacity="0.65" />
+            <circle cx="604" cy="146" r="1.8" fill="#f7eed2" opacity="0.75" />
+            <circle cx="482" cy="132" r="1.5" fill="#f7eed2" opacity="0.65" />
           `;
           hillColor = '#343b59';
           beamColor = '#c5d0fa';
@@ -1936,7 +2053,7 @@
         if (!els.roomStage || !els.touchEffectsLayer) return;
         const rect = els.roomStage.getBoundingClientRect();
         const baseX = clientX ? clientX - rect.left : rect.width * 0.5;
-        const baseY = clientY ? clientY - rect.top : rect.height * 0.62;
+        const baseY = clientY ? clientY - rect.top : rect.height * 0.52;
 
         for (let i = 0; i < 4; i++) {
           const span = document.createElement('span');
@@ -1946,7 +2063,7 @@
           const offsetX = (Math.random() - 0.5) * 76;
           const offsetY = (Math.random() - 0.5) * 34;
           span.style.left = `${Math.max(24, Math.min(rect.width - 24, baseX + offsetX))}px`;
-          span.style.top = `${Math.max(48, Math.min(rect.height - 24, baseY + offsetY))}px`;
+          span.style.top = `${Math.max(40, Math.min(rect.height - 48, baseY + offsetY))}px`;
           span.style.animationDelay = `${i * 0.09}s`;
 
           els.touchEffectsLayer.appendChild(span);
@@ -2044,14 +2161,14 @@
         const breath = Math.sin(elapsed * 2.1);
         const tailSwing = Math.sin(elapsed * 1.7 + 0.6);
 
-        let baseY = 391;
+        let baseY = 355;
         let scaleY = 1 + breath * 0.015;
         let scaleX = 1 - breath * 0.008;
         let tiltDeg = Math.sin(elapsed * 1.1) * 1.0;
 
         if (moodKey === 'relaxed') {
           const slowRelax = Math.sin(elapsed * 1.25);
-          baseY = 393 + slowRelax * 1.5;
+          baseY = 357 + slowRelax * 1.5;
           scaleY = 0.96 + Math.sin(elapsed * 1.4) * 0.018;
           scaleX = 1.03 - Math.sin(elapsed * 1.4) * 0.01;
           tiltDeg = slowRelax * 1.6;
@@ -2064,7 +2181,7 @@
         } else if (moodKey === 'stretching') {
           const stretchWave = Math.sin(elapsed * 2.1);
           const stretchExtend = (stretchWave + 1) * 0.5;
-          baseY = 391 + stretchExtend * 4.0;
+          baseY = 355 + stretchExtend * 4.0;
           scaleY = 0.96 - stretchExtend * 0.035;
           scaleX = 1.03 + stretchExtend * 0.05;
           tiltDeg = 4.0 + stretchExtend * 6.0;
@@ -2095,7 +2212,7 @@
           }
         } else if (moodKey === 'window_watching') {
           const subtleHold = Math.sin(elapsed * 1.1);
-          baseY = 391 + breath * 0.008 * 10;
+          baseY = 355 + breath * 0.008 * 10;
           tiltDeg = 0;
 
           if (els.catBodyGroup) {
@@ -2125,7 +2242,7 @@
 
           if (isPakuPhase) {
             const pakuWave = Math.max(0, Math.sin(phase * Math.PI * 3.2));
-            baseY = 392 + pakuWave * 1.8;
+            baseY = 356 + pakuWave * 1.8;
             tiltDeg = pakuWave * 1.8;
 
             if (els.catChewMouth) {
@@ -2147,7 +2264,7 @@
             }
           } else {
             const moguWave = Math.sin((phase - 2.2) * Math.PI * 3.0);
-            baseY = 391 + Math.abs(moguWave) * 0.8;
+            baseY = 355 + Math.abs(moguWave) * 0.8;
             tiltDeg = moguWave * 0.8;
 
             if (els.catChewMouth) {
@@ -2176,7 +2293,7 @@
 
           if (playPhase < 3.2) {
             const stalkPulse = Math.sin(playPhase * Math.PI * 1.4);
-            baseY = 392;
+            baseY = 356;
             tiltDeg = 4.5 + stalkPulse * 0.8;
 
             if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
@@ -2208,13 +2325,13 @@
               els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(24)');
             }
             if (els.propToy) {
-              els.propToy.setAttribute('transform', 'translate(556, 431)');
+              els.propToy.setAttribute('transform', 'translate(556, 397)');
             }
           } else if (playPhase < 6.0) {
             const wakuHop = Math.abs(Math.sin((playPhase - 3.2) * Math.PI * 3.2));
             const wakuSide = Math.sin((playPhase - 3.2) * Math.PI * 3.2);
 
-            baseY = 391 - wakuHop * 8;
+            baseY = 355 - wakuHop * 8;
             tiltDeg = wakuSide * 4.5;
 
             if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
@@ -2261,14 +2378,14 @@
               const wakuBallHop = Math.abs(Math.sin((playPhase - 3.2) * Math.PI * 3.2 - 0.4)) * 12;
               els.propToy.setAttribute(
                 'transform',
-                `translate(${(545 + wakuSide * 8).toFixed(1)}, ${(431 - wakuBallHop).toFixed(1)})`
+                `translate(${(545 + wakuSide * 8).toFixed(1)}, ${(397 - wakuBallHop).toFixed(1)})`
               );
             }
           } else {
             const swatWave = Math.sin((playPhase - 6.0) * Math.PI * 2.6);
             const swatHit = Math.max(0, swatWave);
 
-            baseY = 391 - swatHit * 4;
+            baseY = 355 - swatHit * 4;
             tiltDeg = swatWave * 3.2;
 
             if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
@@ -2308,17 +2425,17 @@
               const ballSpin = (playPhase - 6.0) * 260;
               els.propToy.setAttribute(
                 'transform',
-                `translate(${(545 + ballRollX).toFixed(1)}, ${(431 - ballBounce).toFixed(1)}) rotate(${ballSpin.toFixed(1)}, 0, 10)`
+                `translate(${(545 + ballRollX).toFixed(1)}, ${(397 - ballBounce).toFixed(1)}) rotate(${ballSpin.toFixed(1)}, 0, 10)`
               );
             }
           }
         } else if (moodKey === 'sleeping') {
-          baseY = 398;
+          baseY = 362;
           scaleY = 0.96 + breath * 0.016;
           scaleX = 1.03 - breath * 0.01;
           tiltDeg = 0;
         } else if (moodKey === 'dozing') {
-          baseY = 392;
+          baseY = 356;
           tiltDeg = Math.sin(elapsed * 0.9) * 1.8;
         } else if (moodKey === 'grooming') {
           const lickWave = Math.sin(elapsed * 5.2);
@@ -2364,7 +2481,7 @@
 
         if ((moodKey === 'sleeping' || moodKey === 'dozing') && els.propZzz) {
           const zzzFloat = Math.sin(elapsed * 1.8) * 4;
-          els.propZzz.setAttribute('transform', `translate(476, ${(216 + zzzFloat).toFixed(1)})`);
+          els.propZzz.setAttribute('transform', `translate(476, ${(198 + zzzFloat).toFixed(1)})`);
         }
 
         requestAnimationFrame(animateRoomLoop);
@@ -2389,6 +2506,19 @@
 
         if (els.catInteractive) {
           els.catInteractive.addEventListener('click', handlePetCat);
+        }
+
+        if (els.btnCloseBubble) {
+          els.btnCloseBubble.addEventListener('click', (e) => {
+            e.stopPropagation();
+            hideBubble();
+          });
+        }
+
+        if (els.speechBubble) {
+          els.speechBubble.addEventListener('click', () => {
+            hideBubble();
+          });
         }
 
         els.talkButtons.forEach((btn) => {
