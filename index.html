@@ -269,9 +269,9 @@
     .room-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 10 / 9;
-      min-height: 315px;
-      max-height: 455px;
+      aspect-ratio: 6 / 5;
+      min-height: 280px;
+      max-height: 410px;
       border-radius: 20px;
       overflow: hidden;
       border: 1px solid #e3d3bc;
@@ -290,7 +290,7 @@
 
     .speech-bubble-wrap {
       position: absolute;
-      bottom: 8px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 22;
@@ -797,13 +797,13 @@
           </g>
 
           <g id="rug-group">
-            <ellipse cx="420" cy="384" rx="255" ry="52" fill="#c9b193" opacity="0.35" />
-            <ellipse cx="420" cy="378" rx="248" ry="46" fill="url(#rugGrad)" stroke="#e4d2b7" stroke-width="3" />
-            <ellipse cx="420" cy="378" rx="218" ry="36" fill="none" stroke="#eadac0" stroke-width="2" stroke-dasharray="10 8" />
+            <ellipse cx="420" cy="410" rx="255" ry="52" fill="#c9b193" opacity="0.35" />
+            <ellipse cx="420" cy="404" rx="248" ry="46" fill="url(#rugGrad)" stroke="#e4d2b7" stroke-width="3" />
+            <ellipse cx="420" cy="404" rx="218" ry="36" fill="none" stroke="#eadac0" stroke-width="2" stroke-dasharray="10 8" />
           </g>
 
           <g id="action-props" class="svg-smooth">
-            <g id="prop-bowl" transform="translate(525, 366)" opacity="0" class="svg-smooth">
+            <g id="prop-bowl" transform="translate(525, 392)" opacity="0" class="svg-smooth">
               <ellipse cx="28" cy="24" rx="28" ry="10" fill="#d8be9e" />
               <path d="M2 12 Q2 25 28 25 Q54 25 54 12 Z" fill="#f7ead7" stroke="#d5b895" stroke-width="2" />
               <ellipse cx="28" cy="12" rx="26" ry="7" fill="#e8cfa8" />
@@ -813,14 +813,14 @@
               <circle cx="25" cy="14" r="2.8" fill="#c88a55" />
             </g>
 
-            <g id="prop-toy" transform="translate(545, 367)" opacity="0" class="svg-smooth">
+            <g id="prop-toy" transform="translate(545, 393)" opacity="0" class="svg-smooth">
               <ellipse cx="0" cy="26" rx="18" ry="6" fill="#c8b092" opacity="0.45" />
               <circle cx="0" cy="10" r="16" fill="#e69d73" stroke="#cf8258" stroke-width="2" />
               <path d="M-12 2 Q0 12 12 2" fill="none" stroke="#fff5e6" stroke-width="2.2" stroke-linecap="round" />
               <path d="M-10 18 Q2 8 13 17" fill="none" stroke="#fff5e6" stroke-width="2.2" stroke-linecap="round" />
             </g>
 
-            <g id="prop-zzz" transform="translate(476, 178)" opacity="0" class="svg-smooth">
+            <g id="prop-zzz" transform="translate(476, 202)" opacity="0" class="svg-smooth">
               <text x="0" y="0" fill="#8b7662" font-size="18" font-weight="700">z</text>
               <text x="15" y="-14" fill="#8b7662" font-size="22" font-weight="700">z</text>
               <text x="33" y="-30" fill="#8b7662" font-size="25" font-weight="700">Z</text>
@@ -828,9 +828,9 @@
           </g>
 
           <g id="cat-interactive" role="button" tabindex="-1" aria-label="猫をなでる">
-            <ellipse cx="400" cy="390" rx="92" ry="15" fill="#c7ae8f" opacity="0.48" />
+            <ellipse cx="400" cy="415" rx="92" ry="15" fill="#c7ae8f" opacity="0.48" />
 
-            <g id="cat-motion-root" transform="translate(400, 325)">
+            <g id="cat-motion-root" transform="translate(400, 350)">
               <path
                 id="cat-tail"
                 d="M 42 40 C 88 44, 114 14, 100 -14 C 92 -28, 78 -22, 84 -8 C 88 2, 74 20, 40 24 Z"
@@ -1021,7 +1021,7 @@
             </g>
           </g>
 
-          <g transform="translate(650, 380)">
+          <g transform="translate(650, 406)">
             <ellipse cx="42" cy="20" rx="54" ry="18" fill="#d9be9c" />
             <ellipse cx="42" cy="15" rx="50" ry="15" fill="#efe0ca" />
           </g>
@@ -2178,14 +2178,14 @@
         const breath = Math.sin(elapsed * 2.1);
         const tailSwing = Math.sin(elapsed * 1.7 + 0.6);
 
-        let baseY = 325;
+        let baseY = 350;
         let scaleY = 1 + breath * 0.015;
         let scaleX = 1 - breath * 0.008;
         let tiltDeg = Math.sin(elapsed * 1.1) * 1.0;
 
         if (moodKey === 'relaxed') {
           const slowRelax = Math.sin(elapsed * 1.25);
-          baseY = 327 + slowRelax * 1.5;
+          baseY = 352 + slowRelax * 1.5;
           scaleY = 0.96 + Math.sin(elapsed * 1.4) * 0.018;
           scaleX = 1.03 - Math.sin(elapsed * 1.4) * 0.01;
           tiltDeg = slowRelax * 1.6;
@@ -2198,7 +2198,7 @@
         } else if (moodKey === 'stretching') {
           const stretchWave = Math.sin(elapsed * 2.1);
           const stretchExtend = (stretchWave + 1) * 0.5;
-          baseY = 325 + stretchExtend * 4.0;
+          baseY = 350 + stretchExtend * 4.0;
           scaleY = 0.96 - stretchExtend * 0.035;
           scaleX = 1.03 + stretchExtend * 0.05;
           tiltDeg = 4.0 + stretchExtend * 6.0;
@@ -2229,7 +2229,7 @@
           }
         } else if (moodKey === 'window_watching') {
           const subtleHold = Math.sin(elapsed * 1.1);
-          baseY = 325 + breath * 0.008 * 10;
+          baseY = 350 + breath * 0.008 * 10;
           tiltDeg = 0;
 
           if (els.catBodyGroup) {
@@ -2259,7 +2259,7 @@
 
           if (isPakuPhase) {
             const pakuWave = Math.max(0, Math.sin(phase * Math.PI * 3.2));
-            baseY = 326 + pakuWave * 1.8;
+            baseY = 351 + pakuWave * 1.8;
             tiltDeg = pakuWave * 1.8;
 
             if (els.catChewMouth) {
@@ -2281,7 +2281,7 @@
             }
           } else {
             const moguWave = Math.sin((phase - 2.2) * Math.PI * 3.0);
-            baseY = 325 + Math.abs(moguWave) * 0.8;
+            baseY = 350 + Math.abs(moguWave) * 0.8;
             tiltDeg = moguWave * 0.8;
 
             if (els.catChewMouth) {
@@ -2310,7 +2310,7 @@
 
           if (playPhase < 3.2) {
             const stalkPulse = Math.sin(playPhase * Math.PI * 1.4);
-            baseY = 326;
+            baseY = 351;
             tiltDeg = 4.5 + stalkPulse * 0.8;
 
             if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
@@ -2342,13 +2342,13 @@
               els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(24)');
             }
             if (els.propToy) {
-              els.propToy.setAttribute('transform', 'translate(556, 367)');
+              els.propToy.setAttribute('transform', 'translate(556, 393)');
             }
           } else if (playPhase < 6.0) {
             const wakuHop = Math.abs(Math.sin((playPhase - 3.2) * Math.PI * 3.2));
             const wakuSide = Math.sin((playPhase - 3.2) * Math.PI * 3.2);
 
-            baseY = 325 - wakuHop * 8;
+            baseY = 350 - wakuHop * 8;
             tiltDeg = wakuSide * 4.5;
 
             if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
@@ -2395,14 +2395,14 @@
               const wakuBallHop = Math.abs(Math.sin((playPhase - 3.2) * Math.PI * 3.2 - 0.4)) * 12;
               els.propToy.setAttribute(
                 'transform',
-                `translate(${(545 + wakuSide * 8).toFixed(1)}, ${(367 - wakuBallHop).toFixed(1)})`
+                `translate(${(545 + wakuSide * 8).toFixed(1)}, ${(393 - wakuBallHop).toFixed(1)})`
               );
             }
           } else {
             const swatWave = Math.sin((playPhase - 6.0) * Math.PI * 2.6);
             const swatHit = Math.max(0, swatWave);
 
-            baseY = 325 - swatHit * 4;
+            baseY = 350 - swatHit * 4;
             tiltDeg = swatWave * 3.2;
 
             if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
@@ -2442,17 +2442,17 @@
               const ballSpin = (playPhase - 6.0) * 260;
               els.propToy.setAttribute(
                 'transform',
-                `translate(${(545 + ballRollX).toFixed(1)}, ${(367 - ballBounce).toFixed(1)}) rotate(${ballSpin.toFixed(1)}, 0, 10)`
+                `translate(${(545 + ballRollX).toFixed(1)}, ${(393 - ballBounce).toFixed(1)}) rotate(${ballSpin.toFixed(1)}, 0, 10)`
               );
             }
           }
         } else if (moodKey === 'sleeping') {
-          baseY = 332;
+          baseY = 357;
           scaleY = 0.96 + breath * 0.016;
           scaleX = 1.03 - breath * 0.01;
           tiltDeg = 0;
         } else if (moodKey === 'dozing') {
-          baseY = 326;
+          baseY = 351;
           tiltDeg = Math.sin(elapsed * 0.9) * 1.8;
         } else if (moodKey === 'grooming') {
           const lickWave = Math.sin(elapsed * 5.2);
@@ -2498,7 +2498,7 @@
 
         if ((moodKey === 'sleeping' || moodKey === 'dozing') && els.propZzz) {
           const zzzFloat = Math.sin(elapsed * 1.8) * 4;
-          els.propZzz.setAttribute('transform', `translate(476, ${(178 + zzzFloat).toFixed(1)})`);
+          els.propZzz.setAttribute('transform', `translate(476, ${(202 + zzzFloat).toFixed(1)})`);
         }
 
         requestAnimationFrame(animateRoomLoop);
