@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ひだまり猫のおへや</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      outline: none !important;
+      box-shadow: none;
+      -webkit-tap-highlight-color: transparent !important;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input,
+    textarea {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+    }
+
+    :focus,
+    :focus-visible,
+    :active {
+      outline: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: #f6efe4;
+      color: #5c4f45;
+      overflow-x: hidden;
+    }
+
+    .page-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 12px 20px;
+    }
+
+    @media (min-width: 640px) {
+      .page-wrap {
+        padding: 24px 20px;
+      }
+    }
+
+    .main-col {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background-color: rgba(251, 246, 238, 0.94);
+      border: 1px solid #e7dac6;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px -10px rgba(122, 102, 82, 0.14);
+    }
+
+    .header-card {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .header-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .brand-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background-color: #d99b66;
+      display: inline-block;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #5c4f45;
+    }
+
+    .time-badge {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: #efe4d2;
+      color: #786655;
+      font-weight: 600;
+    }
+
+    .time-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gentle-btn {
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gentle-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .gentle-btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .time-btn {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid #e5d5be;
+      background-color: #fffdf9;
+      color: #756454;
+    }
+
+    .time-btn:hover {
+      background-color: #f6ebda;
+    }
+
+    .time-btn.is-active {
+      background-color: #e6c99e;
+      border-color: #cfa974;
+      color: #4e4035;
+    }
+
+    .room-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      min-height: 310px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #e3d3bc;
+      background-color: #f7efe2;
+      box-shadow: 0 14px 34px -12px rgba(122, 102, 82, 0.18);
+    }
+
+    .speech-bubble-wrap {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: 90%;
+      max-width: 440px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background-color: rgba(255, 253, 249, 0.96);
+      border: 1px solid #e5d4bc;
+      border-radius: 18px;
+      padding: 10px 16px;
+      text-align: center;
+      box-shadow: 0 6px 18px -6px rgba(107, 88, 70, 0.16);
+    }
+
+    .speech-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #54463b;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .speech-text {
+        font-size: 14px;
+      }
+    }
+
+    .speech-tail {
+      display: block;
+      width: 12px;
+      height: 12px;
+      background-color: rgba(255, 253, 249, 0.96);
+      border-right: 1px solid #e5d4bc;
+      border-bottom: 1px solid #e5d4bc;
+      transform: rotate(45deg);
+      margin: -6px auto -16px;
+    }
+
+    @keyframes bubbleFloatIn {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .speech-bubble-enter {
+      animation: bubbleFloatIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .mood-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(251, 246, 238, 0.85);
+      border: 1px solid #e7d8c2;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #6e5e4f;
+      font-weight: 600;
+    }
+
+    .mood-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: #c99b6b;
+      display: inline-block;
+    }
+
+    .mood-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background-color: rgba(251, 246, 238, 0.9);
+      border: 1px solid #e2d1b8;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #675748;
+      font-weight: 600;
+    }
+
+    .mood-btn:hover {
+      background-color: #fffdf9;
+    }
+
+    #room-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #cat-interactive {
+      cursor: pointer;
+    }
+
+    .svg-smooth {
+      transition: all 0.45s ease;
+    }
+
+    .touch-effects-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    @keyframes effectRise {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 6px) scale(0.6) rotate(-8deg);
+      }
+      25% {
+        opacity: 0.95;
+        transform: translate(-50%, -8px) scale(1.05) rotate(4deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -44px) scale(0.85) rotate(12deg);
+      }
+    }
+
+    .touch-effect-item {
+      position: absolute;
+      pointer-events: none;
+      font-size: 18px;
+      animation: effectRise 1.15s ease-out forwards;
+      z-index: 25;
+    }
+
+    .talk-card {
+      padding: 14px;
+    }
+
+    .talk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .talk-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .talk-btn {
+      background-color: #fffdf9;
+      border: 1px solid #e3d2b9;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5c4f45;
+      text-align: center;
+    }
+
+    .talk-btn:hover {
+      background-color: #f7ede0;
+    }
+
+    .mumble-btn {
+      grid-column: span 2;
+      background-color: #fffdf9;
+      border: 1px solid #e3d2b9;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .mumble-btn {
+        grid-column: span 1;
+      }
+    }
+
+    .mumble-btn:hover {
+      background-color: #f7ede0;
+    }
+
+    .moya-card {
+      padding: 14px;
+    }
+
+    .moya-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .moya-form {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .moya-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .moya-input {
+      width: 100%;
+      background-color: #fffdf9;
+      border: 1px solid #e3d2b9;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #5c4f45;
+    }
+
+    .moya-input::placeholder {
+      color: #9c8b79;
+    }
+
+    .moya-submit-btn {
+      flex-shrink: 0;
+      background-color: #e8cfa9;
+      border: 1px solid #d6b687;
+      color: #53453a;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 16px;
+      padding: 10px 16px;
+    }
+
+    .moya-submit-btn:hover {
+      background-color: #dfc296;
+    }
+
+    @keyframes puffAway {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.96);
+      }
+    }
+
+    .moya-puff-out {
+      animation: puffAway 0.6s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .footer-note {
+      width: 100%;
+      max-width: 720px;
+      margin: 12px auto 0;
+      text-align: center;
+      font-size: 11px;
+      color: #8f7e6d;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <main class="main-col">
+      <header class="card header-card">
+        <div class="brand-row">
+          <div class="brand-title-wrap">
+            <span class="brand-dot"></span>
+            <h1 class="brand-title">ひだまり猫のおへや</h1>
+          </div>
+          <span id="time-status-label" class="time-badge">自動（朝）</span>
+        </div>
+
+        <nav aria-label="時間帯の切り替え" class="time-nav">
+          <button type="button" data-time-mode="auto" class="time-btn gentle-btn is-active">自動</button>
+          <button type="button" data-time-mode="morning" class="time-btn gentle-btn">朝</button>
+          <button type="button" data-time-mode="day" class="time-btn gentle-btn">昼</button>
+          <button type="button" data-time-mode="evening" class="time-btn gentle-btn">夕方</button>
+          <button type="button" data-time-mode="night" class="time-btn gentle-btn">夜</button>
+          <button type="button" data-time-mode="midnight" class="time-btn gentle-btn">深夜</button>
+        </nav>
+      </header>
+
+      <section id="room-stage" aria-label="猫がいるお部屋" class="room-stage">
+        <div id="speech-bubble-wrap" class="speech-bubble-wrap">
+          <div id="speech-bubble" class="speech-bubble speech-bubble-enter">
+            <p id="speech-text" class="speech-text">
+              にゃあ…かみゆ、ゆっくりしに来たにゃあ。
+            </p>
+            <span class="speech-tail"></span>
+          </div>
+        </div>
+
+        <div class="mood-badge">
+          <span id="mood-dot" class="mood-dot"></span>
+          <span id="mood-label">まったり</span>
+        </div>
+
+        <button id="btn-change-mood" type="button" title="猫の様子を気ままに変える" class="mood-btn gentle-btn">
+          <span>🐾</span>
+          <span>きままに変化</span>
+        </button>
+
+        <svg
+          id="room-svg"
+          viewBox="0 0 800 550"
+          preserveAspectRatio="xMidYMid slice"
+          role="img"
+          aria-label="お部屋の中でくつろぐかわいい猫のイラスト"
+        >
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fbe6c8" />
+              <stop offset="65%" stop-color="#fdeed7" />
+              <stop offset="100%" stop-color="#fff7ea" />
+            </linearGradient>
+
+            <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f7eedf" />
+              <stop offset="100%" stop-color="#efe2ce" />
+            </linearGradient>
+
+            <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e3ceb0" />
+              <stop offset="100%" stop-color="#d4ba96" />
+            </linearGradient>
+
+            <linearGradient id="rugGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fbf3e6" />
+              <stop offset="100%" stop-color="#efe0c9" />
+            </linearGradient>
+
+            <linearGradient id="sunbeamGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+              <stop id="sunbeamStop1" offset="0%" stop-color="#fff3cf" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#fff3cf" stop-opacity="0.0" />
+            </linearGradient>
+
+            <linearGradient id="catFurGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff9f0" />
+              <stop offset="100%" stop-color="#f3e4cf" />
+            </linearGradient>
+
+            <linearGradient id="catPatchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e5b887" />
+              <stop offset="100%" stop-color="#d39e6a" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="800" height="365" fill="url(#wallGrad)" class="svg-smooth" />
+
+          <g id="window-group">
+            <rect x="455" y="52" width="250" height="230" rx="22" fill="url(#skyGrad)" class="svg-smooth" />
+            <g id="sky-celestials" class="svg-smooth"></g>
+            <path
+              id="distant-hill"
+              d="M455 248 Q515 212 580 236 T705 224 L705 282 L455 282 Z"
+              fill="#decbb2"
+              opacity="0.65"
+              class="svg-smooth"
+            />
+            <rect x="455" y="52" width="250" height="230" rx="22" fill="none" stroke="#d5be9e" stroke-width="10" />
+            <line x1="580" y1="52" x2="580" y2="282" stroke="#d5be9e" stroke-width="7" />
+            <line x1="455" y1="164" x2="705" y2="164" stroke="#d5be9e" stroke-width="7" />
+            <rect x="444" y="278" width="272" height="14" rx="7" fill="#dec6a5" />
+
+            <g transform="translate(486, 242)">
+              <path d="M8 22 L34 22 L30 36 L12 36 Z" fill="#d49b72" />
+              <rect x="6" y="18" width="30" height="5" rx="2.5" fill="#deaa82" />
+              <path d="M21 18 Q13 6 8 10 Q15 16 21 18 Z" fill="#9fb899" />
+              <path d="M21 18 Q21 2 25 3 Q25 12 21 18 Z" fill="#8fa989" />
+              <path d="M21 18 Q30 6 35 11 Q28 16 21 18 Z" fill="#a8c0a2" />
+            </g>
+          </g>
+
+          <polygon id="sunbeam-poly" points="465,65 700,65 760,440 310,440" fill="url(#sunbeamGrad)" class="svg-smooth" />
+          <rect id="night-overlay" x="0" y="0" width="800" height="550" fill="#272438" opacity="0" pointer-events="none" class="svg-smooth" />
+          <rect id="evening-overlay" x="0" y="0" width="800" height="550" fill="#e89a64" opacity="0" pointer-events="none" class="svg-smooth" />
+
+          <rect x="0" y="362" width="800" height="188" fill="url(#floorGrad)" class="svg-smooth" />
+          <rect x="0" y="356" width="800" height="10" fill="#e7d7be" />
+
+          <g id="room-props">
+            <rect x="65" y="128" width="142" height="10" rx="5" fill="#d8c0a0" />
+            <path d="M84 138 L84 156 M186 138 L186 156" stroke="#cbb08e" stroke-width="5" stroke-linecap="round" />
+            <rect x="86" y="100" width="36" height="28" rx="6" fill="#f7e6d2" stroke="#d8be9f" stroke-width="2" />
+            <path d="M122 106 Q132 106 132 114 Q132 122 122 122" fill="none" stroke="#d8be9f" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="136" y="106" width="16" height="22" rx="3" fill="#c9b49c" />
+            <rect x="154" y="110" width="15" height="18" rx="3" fill="#d9a982" />
+
+            <ellipse cx="145" cy="402" rx="68" ry="24" fill="#e5c8a3" />
+            <ellipse cx="145" cy="396" rx="64" ry="20" fill="#f2dfc4" />
+            <circle cx="145" cy="396" r="5" fill="#d7b68e" />
+          </g>
+
+          <g id="rug-group">
+            <ellipse cx="420" cy="446" rx="255" ry="62" fill="#c9b193" opacity="0.35" />
+            <ellipse cx="420" cy="440" rx="248" ry="56" fill="url(#rugGrad)" stroke="#e4d2b7" stroke-width="3" />
+            <ellipse cx="420" cy="440" rx="218" ry="44" fill="none" stroke="#eadac0" stroke-width="2" stroke-dasharray="10 8" />
+          </g>
+
+          <g id="action-props" class="svg-smooth">
+            <g id="prop-bowl" transform="translate(525, 424)" opacity="0" class="svg-smooth">
+              <ellipse cx="28" cy="24" rx="28" ry="10" fill="#d8be9e" />
+              <path d="M2 12 Q2 25 28 25 Q54 25 54 12 Z" fill="#f7ead7" stroke="#d5b895" stroke-width="2" />
+              <ellipse cx="28" cy="12" rx="26" ry="7" fill="#e8cfa8" />
+              <circle cx="20" cy="12" r="3.2" fill="#b97d4b" />
+              <circle cx="29" cy="10.5" r="3.4" fill="#c88a55" />
+              <circle cx="37" cy="12.5" r="3" fill="#a86e3e" />
+              <circle cx="25" cy="14" r="2.8" fill="#c88a55" />
+            </g>
+
+            <g id="prop-toy" transform="translate(545, 425)" opacity="0" class="svg-smooth">
+              <ellipse cx="0" cy="26" rx="18" ry="6" fill="#c8b092" opacity="0.45" />
+              <circle cx="0" cy="10" r="16" fill="#e69d73" stroke="#cf8258" stroke-width="2" />
+              <path d="M-12 2 Q0 12 12 2" fill="none" stroke="#fff5e6" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M-10 18 Q2 8 13 17" fill="none" stroke="#fff5e6" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <g id="prop-zzz" transform="translate(476, 210)" opacity="0" class="svg-smooth">
+              <text x="0" y="0" fill="#8b7662" font-size="18" font-weight="700">z</text>
+              <text x="15" y="-14" fill="#8b7662" font-size="22" font-weight="700">z</text>
+              <text x="33" y="-30" fill="#8b7662" font-size="25" font-weight="700">Z</text>
+            </g>
+          </g>
+
+          <g id="cat-interactive" role="button" tabindex="-1" aria-label="猫をなでる">
+            <ellipse cx="400" cy="456" rx="92" ry="18" fill="#c7ae8f" opacity="0.48" />
+
+            <g id="cat-motion-root" transform="translate(400, 385)">
+              <path
+                id="cat-tail"
+                d="M 42 40 C 88 44, 114 14, 100 -14 C 92 -28, 78 -22, 84 -8 C 88 2, 74 20, 40 24 Z"
+                fill="url(#catFurGrad)"
+                stroke="#e0cbb0"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+                class="svg-smooth"
+              />
+              <path
+                id="cat-tail-tip"
+                d="M 100 -14 C 92 -28, 78 -22, 84 -8 C 86 -4, 90 -2, 94 -3 C 100 -5, 102 -10, 100 -14 Z"
+                fill="url(#catPatchGrad)"
+                opacity="0.85"
+                class="svg-smooth"
+              />
+
+              <g id="cat-back-legs" class="svg-smooth">
+                <ellipse cx="-38" cy="57" rx="22" ry="11" fill="#f5e7d4" stroke="#dfd0b9" stroke-width="2.2" />
+                <ellipse cx="38" cy="57" rx="22" ry="11" fill="#f5e7d4" stroke="#dfd0b9" stroke-width="2.2" />
+              </g>
+
+              <g id="cat-body-group" class="svg-smooth">
+                <path
+                  id="cat-torso"
+                  d="M -42 8 C -46 34, -40 56, 0 56 C 40 56, 46 34, 42 8 C 38 -12, -38 -12, -42 8 Z"
+                  fill="url(#catFurGrad)"
+                  stroke="#e2cfb6"
+                  stroke-width="2.5"
+                />
+                <path
+                  id="cat-curled-body"
+                  d="M -62 24 C -68 -14, -32 -42, 8 -40 C 52 -38, 76 -6, 68 30 C 60 58, 12 64, -28 58 C -52 54, -60 40, -62 24 Z"
+                  fill="url(#catFurGrad)"
+                  stroke="#e2cfb6"
+                  stroke-width="2.6"
+                  opacity="0"
+                  class="svg-smooth"
+                />
+                <path
+                  id="cat-chest-patch"
+                  d="M -16 8 Q 0 22 16 8 Q 9 -2 0 -2 Q -9 -2 -16 8 Z"
+                  fill="#fffdf9"
+                  opacity="0.85"
+                  class="svg-smooth"
+                />
+                <path
+                  id="cat-back-patch"
+                  d="M 18 2 Q 36 8 40 22 Q 25 24 16 12 Z"
+                  fill="url(#catPatchGrad)"
+                  opacity="0.55"
+                  class="svg-smooth"
+                />
+
+                <g id="cat-front-legs">
+                  <g id="cat-front-left-group" class="svg-smooth">
+                    <path
+                      id="cat-front-left"
+                      d="M -30 28 C -34 40, -34 53, -28 58 C -22 62, -11 61, -10 55 C -9 49, -13 38, -15 29 Z"
+                      fill="#fffaf2"
+                      stroke="#e1ceb5"
+                      stroke-width="2.2"
+                      stroke-linejoin="round"
+                    />
+                    <ellipse id="paw-left" cx="-21" cy="58" rx="6.5" ry="2.6" fill="#e8b4a2" opacity="0.55" />
+                  </g>
+
+                  <g id="cat-front-right-group" class="svg-smooth">
+                    <path
+                      id="cat-front-right"
+                      d="M 15 29 C 13 38, 9 49, 10 55 C 11 61, 22 62, 28 58 C 34 53, 34 40, 30 28 Z"
+                      fill="#fffaf2"
+                      stroke="#e1ceb5"
+                      stroke-width="2.2"
+                      stroke-linejoin="round"
+                    />
+                    <ellipse id="paw-right" cx="21" cy="58" rx="6.5" ry="2.6" fill="#e8b4a2" opacity="0.55" />
+                  </g>
+                </g>
+              </g>
+
+              <g id="cat-head-group" transform="translate(0, -40)" class="svg-smooth">
+                <g id="cat-ear-left" transform="translate(-44, -36) rotate(-18)" class="svg-smooth">
+                  <path
+                    d="M -18 24 L -12 -18 Q -4 -26 6 -16 L 18 22 Z"
+                    fill="url(#catFurGrad)"
+                    stroke="#e1ceb5"
+                    stroke-width="2.5"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M -10 18 L -7 -10 Q -2 -15 3 -9 L 10 17 Z" fill="#efc2b3" opacity="0.72" />
+                </g>
+
+                <g id="cat-ear-right" transform="translate(44, -36) rotate(18)" class="svg-smooth">
+                  <path
+                    d="M -18 22 L -6 -16 Q 4 -26 12 -18 L 18 24 Z"
+                    fill="url(#catPatchGrad)"
+                    stroke="#d5ab7d"
+                    stroke-width="2.5"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M -10 17 L -3 -9 Q 2 -15 7 -10 L 10 18 Z" fill="#efc2b3" opacity="0.65" />
+                </g>
+
+                <path
+                  id="cat-face-shape"
+                  d="M 0 -46 C 36 -46, 66 -26, 66 4 C 66 32, 42 46, 0 46 C -42 46, -66 32, -66 4 C -66 -26, -36 -46, 0 -46 Z"
+                  fill="url(#catFurGrad)"
+                  stroke="#e1ceb5"
+                  stroke-width="2.6"
+                />
+
+                <path
+                  d="M 22 -41 C 46 -34, 64 -16, 64 6 C 52 6, 40 -4, 34 -18 C 28 -28, 24 -36, 22 -41 Z"
+                  fill="url(#catPatchGrad)"
+                  opacity="0.62"
+                />
+
+                <g id="cat-forehead-stripes" stroke="#cfa072" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.82">
+                  <path d="M -9 -35 Q -10 -27 -8 -21" />
+                  <path d="M 0 -38 Q 0 -28 0 -20" />
+                  <path d="M 9 -35 Q 10 -27 8 -21" />
+                </g>
+
+                <ellipse id="cheek-left" cx="-40" cy="12" rx="10" ry="6" fill="#f3b6a6" opacity="0.45" />
+                <ellipse id="cheek-right" cx="40" cy="12" rx="10" ry="6" fill="#f3b6a6" opacity="0.45" />
+
+                <g id="cat-eyes-group">
+                  <g id="eyes-open">
+                    <circle id="eye-left-pupil" cx="-25" cy="-1" r="9.5" fill="#4b3e35" />
+                    <circle id="eye-left-shine" cx="-28" cy="-4.5" r="3.4" fill="#ffffff" />
+                    <circle cx="-22" cy="2" r="1.5" fill="#ffffff" opacity="0.8" />
+                    <circle id="eye-right-pupil" cx="25" cy="-1" r="9.5" fill="#4b3e35" />
+                    <circle id="eye-right-shine" cx="22" cy="-4.5" r="3.4" fill="#ffffff" />
+                    <circle cx="28" cy="2" r="1.5" fill="#ffffff" opacity="0.8" />
+                  </g>
+
+                  <g id="eyes-relaxed" opacity="0">
+                    <path d="M -35 -1 Q -25 5 -15 -1" fill="none" stroke="#4b3e35" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 15 -1 Q 25 5 35 -1" fill="none" stroke="#4b3e35" stroke-width="3" stroke-linecap="round" />
+                  </g>
+
+                  <g id="eyes-closed" opacity="0">
+                    <path d="M -35 -1 Q -25 8 -15 -1" fill="none" stroke="#4b3e35" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 15 -1 Q 25 8 35 -1" fill="none" stroke="#4b3e35" stroke-width="3" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <g id="cat-nose-mouth">
+                  <path d="M -5 8 L 5 8 L 0 14 Z" fill="#e69d94" stroke="#d4887f" stroke-width="1.2" stroke-linejoin="round" />
+                  <ellipse
+                    id="cat-chew-mouth"
+                    cx="0"
+                    cy="19"
+                    rx="7"
+                    ry="4.5"
+                    fill="#df8d84"
+                    stroke="#5c4c42"
+                    stroke-width="2"
+                    opacity="0"
+                  />
+                  <path
+                    id="cat-tongue"
+                    d="M -4 18 Q 0 26 4 18 Z"
+                    fill="#f0a69d"
+                    stroke="#d88980"
+                    stroke-width="1.1"
+                    opacity="0"
+                  />
+                  <path
+                    id="cat-mouth"
+                    d="M -12 17 Q -6 23 0 15 Q 6 23 12 17"
+                    fill="none"
+                    stroke="#5c4c42"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <g stroke="#c8b49b" stroke-width="2" stroke-linecap="round" opacity="0.78">
+                  <line x1="-54" y1="6" x2="-78" y2="2" />
+                  <line x1="-54" y1="14" x2="-78" y2="18" />
+                  <line x1="54" y1="6" x2="78" y2="2" />
+                  <line x1="54" y1="14" x2="78" y2="18" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <g transform="translate(650, 444)">
+            <ellipse cx="42" cy="22" rx="54" ry="20" fill="#d9be9c" />
+            <ellipse cx="42" cy="17" rx="50" ry="17" fill="#efe0ca" />
+          </g>
+        </svg>
+
+        <div id="touch-effects-layer" class="touch-effects-layer"></div>
+      </section>
+
+      <section aria-label="猫への話しかけ" class="card talk-card">
+        <div class="talk-grid">
+          <button type="button" data-talk="greeting" class="talk-btn gentle-btn">おはよう / こんにちは / こんばんは</button>
+          <button type="button" data-talk="doing" class="talk-btn gentle-btn">今なにしてるの？</button>
+          <button type="button" data-talk="anxious" class="talk-btn gentle-btn">なんか不安になっちゃった</button>
+          <button type="button" data-talk="chat" class="talk-btn gentle-btn">ちょっとおしゃべりしよう</button>
+          <button type="button" data-talk="futureMoney" class="talk-btn gentle-btn">将来やお金がぐるぐる</button>
+          <button type="button" data-talk="mumble" class="talk-btn mumble-btn gentle-btn">気ままなつぶやきを聞く</button>
+        </div>
+      </section>
+
+      <section aria-label="モヤモヤを猫に預ける" class="card moya-card">
+        <form id="moya-form" class="moya-form">
+          <div id="moya-input-wrap" class="moya-input-wrap">
+            <input
+              id="moya-input"
+              type="text"
+              maxlength="120"
+              autocomplete="off"
+              placeholder="頭の中のモヤモヤや考え事、ここに書いてふわっと預けてね（保存されずに消えるよ）"
+              class="moya-input"
+            />
+          </div>
+          <button type="submit" class="moya-submit-btn gentle-btn">ふわっと預ける</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      記録や保存はしない気ままなおへやにゃあ。いつでもふらっと来て、好きなときに閉じてね。
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TIME_PERIODS = {
+        morning: { key: 'morning', label: '朝' },
+        day: { key: 'day', label: '昼' },
+        evening: { key: 'evening', label: '夕方' },
+        night: { key: 'night', label: '夜' },
+        midnight: { key: 'midnight', label: '深夜' }
+      };
+
+      const CAT_MOODS = [
+        { key: 'relaxed', label: 'まったり', dotColor: '#c99b6b' },
+        { key: 'eating', label: 'ごはん・おやつ', dotColor: '#d98a5f' },
+        { key: 'playing', label: 'おもちゃで遊ぶ', dotColor: '#cf7d6b' },
+        { key: 'grooming', label: '毛づくろい', dotColor: '#b99672' },
+        { key: 'stretching', label: 'のびをする', dotColor: '#c48d6a' },
+        { key: 'window_watching', label: '窓の外を見る', dotColor: '#8aa4b8' },
+        { key: 'dozing', label: '居眠り', dotColor: '#9c8db5' },
+        { key: 'sleeping', label: '丸まって寝る', dotColor: '#7f89b0' },
+        { key: 'waking', label: 'ちょっと起きる', dotColor: '#d4a66a' }
+      ];
+
+      const MOOD_JP_LABELS = {
+        relaxed: 'まったり',
+        eating: 'ごはん・おやつ',
+        playing: 'おもちゃで遊ぶ',
+        grooming: '毛づくろい',
+        stretching: 'のびをする',
+        window_watching: '窓の外を見る',
+        dozing: '居眠り',
+        sleeping: '丸まって寝る',
+        waking: 'ちょっと起きる'
+      };
+
+      const state = {
+        timeMode: 'auto',
+        currentPeriod: 'morning',
+        moodIndex: 0,
+        lastSpeechByCategory: {}
+      };
+
+      const els = {
+        timeStatusLabel: document.getElementById('time-status-label'),
+        timeButtons: Array.from(document.querySelectorAll('.time-btn')),
+        speechBubble: document.getElementById('speech-bubble'),
+        speechText: document.getElementById('speech-text'),
+        moodDot: document.getElementById('mood-dot'),
+        moodLabel: document.getElementById('mood-label'),
+        btnChangeMood: document.getElementById('btn-change-mood'),
+        skyCelestials: document.getElementById('sky-celestials'),
+        distantHill: document.getElementById('distant-hill'),
+        nightOverlay: document.getElementById('night-overlay'),
+        eveningOverlay: document.getElementById('evening-overlay'),
+        propBowl: document.getElementById('prop-bowl'),
+        propToy: document.getElementById('prop-toy'),
+        propZzz: document.getElementById('prop-zzz'),
+        catInteractive: document.getElementById('cat-interactive'),
+        catMotionRoot: document.getElementById('cat-motion-root'),
+        catBodyGroup: document.getElementById('cat-body-group'),
+        catTorso: document.getElementById('cat-torso'),
+        catCurledBody: document.getElementById('cat-curled-body'),
+        catChestPatch: document.getElementById('cat-chest-patch'),
+        catBackPatch: document.getElementById('cat-back-patch'),
+        catBackLegs: document.getElementById('cat-back-legs'),
+        catFrontLegs: document.getElementById('cat-front-legs'),
+        catFrontLeftGroup: document.getElementById('cat-front-left-group'),
+        catFrontRightGroup: document.getElementById('cat-front-right-group'),
+        catHeadGroup: document.getElementById('cat-head-group'),
+        catEarLeft: document.getElementById('cat-ear-left'),
+        catEarRight: document.getElementById('cat-ear-right'),
+        catTail: document.getElementById('cat-tail'),
+        cheekLeft: document.getElementById('cheek-left'),
+        cheekRight: document.getElementById('cheek-right'),
+        eyesOpen: document.getElementById('eyes-open'),
+        eyeLeftPupil: document.getElementById('eye-left-pupil'),
+        eyeLeftShine: document.getElementById('eye-left-shine'),
+        eyeRightPupil: document.getElementById('eye-right-pupil'),
+        eyeRightShine: document.getElementById('eye-right-shine'),
+        eyesRelaxed: document.getElementById('eyes-relaxed'),
+        eyesClosed: document.getElementById('eyes-closed'),
+        catChewMouth: document.getElementById('cat-chew-mouth'),
+        catTongue: document.getElementById('cat-tongue'),
+        catMouth: document.getElementById('cat-mouth'),
+        touchEffectsLayer: document.getElementById('touch-effects-layer'),
+        talkButtons: Array.from(document.querySelectorAll('.talk-btn')),
+        moyaForm: document.getElementById('moya-form'),
+        moyaInput: document.getElementById('moya-input'),
+        moyaInputWrap: document.getElementById('moya-input-wrap'),
+        roomStage: document.getElementById('room-stage')
+      };
+
+      const TIME_SWITCH_LINES = {
+        auto: [
+          'にゃあ、今の時計の時間に合わせたにゃあ。かみゆ、今日も気ままにいこうにゃ。',
+          '現在時刻のおへやになったにゃあ。かみちゃん、今の時間に合うペースで過ごそうにゃ。',
+          '時計に合わせておへやの光を変えたにゃあ。かみゆ、好きなようにくつろぐにゃ。'
+        ],
+        morning: [
+          'にゃあ、朝になったにゃあ！かみゆ、今日はなにをしようかにゃあ？',
+          '朝のひだまりだにゃあ。かみちゃん、朝ごはんとかも楽しみだにゃあ。',
+          'おはようの朝にゃあ。窓のひかりみたいに、今日もゆるっと始めようにゃ。',
+          '朝のおへやになったにゃあ。かみゆ、伸びをして今日も気ままにいこうにゃ。'
+        ],
+        day: [
+          'にゃあ、お昼になったにゃあ。かみゆ、そろそろおやつでも食べるかにゃあ？',
+          'おひさまが高いお昼だにゃあ。かみちゃん、ちょっと気分転換でもするかにゃあ？',
+          'お昼のおへやになったにゃあ。お茶でも飲みながら気ままに過ごそうにゃ。',
+          '昼下がりのひかりだにゃあ。かみゆ、ラグの上でほっと一息つこうにゃ。'
+        ],
+        evening: [
+          'にゃあ、夕方になったにゃあ。かみゆ、今日もおつかれさまだにゃあ。',
+          '夕暮れのおへやだにゃあ。かみちゃん、ちゅみさんともゆっくり話してみるといいにゃあ。',
+          '空がオレンジ色に染まる夕方だにゃあ。一日の終わりにひと息つこうにゃ。',
+          '夕方になったにゃあ。かみゆ、今日も一日よくがんばったにゃあ。ちゅみも支えてるにゃ。'
+        ],
+        night: [
+          'にゃあ、夜になったにゃあ。かみゆ、夜はゆっくりしてにゃあ。',
+          '静かな夜のおへやだにゃあ。かみちゃん、ちゅみがそばで見守ってるからゆっくりしてにゃあ。',
+          '夜になったにゃあ。明日のことは置いておいて、今はゆっくりしてにゃあ。',
+          '夜のあかりになったにゃあ。かみゆ、肩の力を抜いてゆっくりしてにゃあ。'
+        ],
+        midnight: [
+          'んにゃ、深夜になったにゃあ。かみゆ、無理せずゆっくりしてにゃあ。',
+          '星がしずかな深夜だにゃあ。かみちゃん、眠くなったら丸まってゆっくりしてにゃあ。',
+          '深夜のおへやになったにゃあ。ちゅみさんも支えてるから、安心してゆっくりしてにゃあ。',
+          '深夜の静けさだにゃあ。かみゆ、自分のペースでゆっくりしてにゃあ。'
+        ]
+      };
+
+      const DIALOGUES = {
+        greeting: {
+          morning: [
+            'にゃあ、おはようにゃあ。朝の日差しがぽかぽかしてて気持ちいいにゃ。',
+            'んにゃ？かみゆ、朝からお部屋に来てくれたのかにゃあ。今日はなにをしようかにゃ？',
+            'ふぁあ…おはよう、かみちゃん。窓のひかりがきれいだにゃあ。',
+            'にゃふっ、朝の空気ってちょっとひんやりしてて好きにゃあ。朝ごはんも楽しみだにゃ。',
+            'おはようにゃあ、かみゆ。今日も困ったことがあったら、なんでもちゅみさんに相談してみるにゃあ。',
+            '朝のひだまりでおはようにゃあ。かみちゃん、ちゅみと今日もゆるっと過ごそうにゃ。',
+            'にゃあ、朝一番のかみゆだにゃあ。今日の気分はどうかにゃ？'
+          ],
+          day: [
+            'にゃあ、こんにちはにゃあ。お昼のおへやはのんびりしてるにゃ。',
+            'かみちゃん、こんにちはだにゃ。そろそろおやつでも食べるかにゃあ？',
+            'にゃっ、今来たのかにゃあ？昼下がりはちょっと気分転換するのもいいにゃあ。',
+            'こんにちはだにゃあ、かみゆ。気ままに過ごしてていいにゃよ。',
+            'こんにちはにゃあ、かみちゃん。ちゅみがそばで支えてくれてるから、お昼も安心してにゃ。',
+            'お昼のひかりの中でこんにちはにゃあ。かみゆ、おひさまみたいにゆるむにゃ。',
+            'こんにちはだにゃあ、かみちゃん。ちょっと一息つくのにちょうどいい時間にゃ。'
+          ],
+          evening: [
+            'にゃあ、夕方だにゃあ。お空がオレンジ色に染まってあたたかいにゃ。',
+            'かみゆ、夕方の光はやわらかいにゃあ。今日も一日おつかれさまにゃ。',
+            'にゃおん、夕方のおへやはなんだか落ち着くにゃあ。かみちゃんもほっとするにゃ？',
+            '夕暮れだにゃあ。窓の外がだんだん静かになっていくにゃ。',
+            '夕方だにゃあ、かみゆ。今日あったことも、困ったことも、ちゅみさんに話してみるといいにゃあ。',
+            '夕方のあたたかい色だにゃあ。かみちゃん、ちゅみを頼りながらほっとするにゃ。',
+            'にゃあ、夕方のかみゆだにゃあ。今日の疲れ、少しずつほどけていくといいにゃ。'
+          ],
+          night: [
+            'にゃあ、こんばんはにゃあ。夜のおへやは静かで落ち着くにゃ。',
+            'かみちゃん、こんばんはだにゃ。お月さまが出てるかもしれないにゃあ。',
+            'にゃっ、夜にふらっと来たのかにゃあ。ゆっくりしてにゃあ。',
+            'こんばんはにゃあ、かみゆ。夜の空気はまあるい感じがするにゃ。',
+            'こんばんはにゃあ、かみちゃん。ちゅみさんが見守ってくれてるから、夜はゆっくりしてにゃあ。',
+            '夜のおへやでこんばんはにゃあ。かみゆ、今夜はもうゆっくりしてにゃあ。',
+            'こんばんはだにゃあ、かみちゃん。静かな時間の中でひと息つくにゃ。'
+          ],
+          midnight: [
+            'んにゃ…こんな時間だにゃあ。かみゆ、まだ起きてるのかにゃ？',
+            '深夜のにゃあだにゃあ。静かすぎて、しっぽの音も聞こえそうにゃ。',
+            'かみちゃん、夜更かしさんだにゃあ。無理せずゆっくりしてにゃあ。',
+            'しーっ…深夜のおへやは星みたいに静かにゃあ。ゆっくり息をするにゃ。',
+            '深夜だにゃあ、かみゆ。ひとりで抱えこまないで、ちゅみを頼ればいいにゃあ。ゆっくりしてにゃあ。',
+            '深夜のかみちゃんだにゃあ。ちゅみも支えてくれてるから、ゆっくりしてにゃあ。',
+            'んにゃ…深夜のひそひそにゃあだにゃあ。かみゆ、眠くなったら休むにゃ。'
+          ]
+        },
+        doing: {
+          morning: {
+            relaxed: [
+              '朝の光の中でとろーんとまったりしてたにゃあ。かみゆ、今日はなにをしようかにゃ？',
+              '朝のおへやでまったりくつろいでたにゃあ。かみちゃんもゆるっと始まるにゃ。',
+              '朝のひだまりでまったりしてたにゃあ。ちゅみも支えてるから今日も安心だにゃ。'
+            ],
+            eating: [
+              '朝のおやつにパクパクして、お口を閉じてモグモグしてたにゃあ！おいしいにゃ。',
+              '朝からパクパク→モグモグしてたにゃあ。かみゆも朝ごはんとか食べたかにゃ？',
+              '朝のカリカリをパクパクしてから、モグモグ味わってたにゃあ。しっぽうれしいにゃ。'
+            ],
+            playing: [
+              '朝の光の中でボールにじーっと向かったり、じゃれて遊んだりしてたにゃあ！',
+              '朝からワクワクしてボールとじゃれてたにゃあ。かみちゃんも見ててにゃ？',
+              '朝のおへやでボールところころ遊んでたにゃあ。ちょっと元気出るにゃ。'
+            ],
+            grooming: [
+              '朝のお手入れで、お手手をほっぺに当てて毛づくろいしてたにゃあ。ぺろぺろすっきりだにゃ。',
+              '朝に毛づくろいしてお顔をピカピカにしてたにゃあ。かみゆも一息つくにゃ？',
+              '朝の毛づくろい中にゃあ。お耳のあたりもぺろっとしてるにゃ。'
+            ],
+            stretching: [
+              '朝だから前足をぐーっと前に伸ばして「のびーっ」としてたにゃあ！かみゆも一緒にのびるにゃ？',
+              '朝のひだまりで体をすーっと伸ばしてのびをしてたにゃあ。背中が気持ちいいにゃあ。',
+              '大きくのびーっとして気合いを入れてたにゃあ。かみちゃん、今日はなにをしようかにゃ？',
+              '前足ぱーんって伸ばしてのびーっにゃあ！朝の体が一気にほぐれるにゃ。'
+            ],
+            window_watching: [
+              '窓から斜め上の朝の空やおひさまをじーっと見てたにゃあ！お外がキラキラしててきれいだったにゃ。',
+              'お顔を斜め上に向けて、朝の空や光をじーっと見てたにゃあ。かみゆも空見るにゃ？',
+              '座ったままお顔を上げて、朝の窓の外をじーっと見てたにゃあ。きょうもよさそうな日にゃ。',
+              '窓のほうへお顔を向けて、朝の空をじーっと見てたにゃあ。すがすがしいにゃあ。'
+            ],
+            dozing: [
+              '朝のひだまりでうとうと居眠りしてたにゃあ…まだちょっと眠たいにゃ。',
+              '朝なのにゆらゆら居眠りしてたにゃあ。かみちゃんもまだ眠いにゃ？',
+              '朝のうとうとタイムだったにゃあ…まぶたがとろーんにゃ。'
+            ],
+            sleeping: [
+              '朝の光の中で丸まってぐっすり眠ってたにゃあ…すやすやにゃあ。',
+              '朝も丸まって寝てたにゃあ。かみゆが呼んだからちょっと起きたにゃ。',
+              '朝のひだまりで丸まって眠ってたにゃあ。おでこの線もすやすやにゃ。'
+            ],
+            waking: [
+              '朝だからちょっと起きたところだにゃあ。のびーっとして、今日はなにをしようかにゃ？',
+              '朝のおへやでぱちくり起きたにゃあ。かみちゃんいたにゃ。',
+              '朝にちょっとだけ目を覚ましたにゃあ。かみゆ、今日も気ままにいこうにゃ。'
+            ]
+          },
+          day: {
+            relaxed: [
+              'お昼のラグの上でとろーんとまったりしてたにゃあ。そろそろおやつでも食べるかにゃ？',
+              '昼下がりにまったりくつろいでたにゃあ。かみちゃんも隣でだらーんとするにゃ？',
+              'お昼のぽかぽかでまったりしてたにゃあ。かみゆ、ちょっと気分転換もするかにゃ？'
+            ],
+            eating: [
+              'お昼のおやつにパクパクして、お口を閉じてモグモグ味わってたにゃあ！おいしいにゃ。',
+              'おひさまの下でパクパク→モグモグしてたにゃあ。かみゆも何か食べたかにゃ？',
+              '昼下がりにパクパクしてからモグモグしてたにゃあ。おやつって幸せにゃあ。'
+            ],
+            playing: [
+              'お昼にボールをじーっと狙ったり、じゃれて遊んだりしてたにゃあ！ころころ転がるにゃ。',
+              '昼下がりにワクワクしてボールとじゃれてたにゃあ。かみちゃんも気分転換するにゃ？',
+              'お昼にボールをぽんぽんして遊んでたにゃあ。ころころ楽しいにゃ。'
+            ],
+            grooming: [
+              'お昼のお手入れで毛づくろいしてたにゃあ。ぺろぺろするとすっきりするにゃ。',
+              '昼下がりに毛づくろいしてたにゃあ。かみゆもほっと一息つくにゃ？',
+              'お昼の毛づくろいタイムにゃあ。ふわっふわになるにゃあ。'
+            ],
+            stretching: [
+              'お昼に前足をぐーっと伸ばして「のびーっ」としてたにゃあ！かみゆ、気分転換にのびるにゃ？',
+              'おひさまのラグの上で体をすーっと伸ばしてのびをしてたにゃあ。気持ちいいにゃあ。',
+              '昼下がりののびーっだにゃあ。かみちゃんも肩をゆるめてのびるにゃ？',
+              'ぐーっと前足を伸ばしてのびーっにゃあ！おやつ前の準備運動みたいだにゃ。'
+            ],
+            window_watching: [
+              '窓から斜め上のおひさまや雲をじーっと見てたにゃあ！ぽかぽかしててのんびりだにゃ。',
+              'お顔を斜め上に向けて、昼の空をじーっと見てたにゃあ。かみゆ、そろそろおやつでも食べるかにゃ？',
+              '座ったままお顔を上げて、窓の外の空をじーっと見てたにゃあ。なんだか平和だにゃ。',
+              '窓のほうへお顔を向けて、おひさまの光をじーっと見てたにゃあ。かみちゃんも一息つくにゃ？'
+            ],
+            dozing: [
+              'お昼のぽかぽかに負けて、うとうと居眠りしてたにゃあ…目がしょぼしょぼにゃ。',
+              '昼下がりにゆらゆら居眠りしてたにゃあ。かみちゃんも眠い？',
+              'お昼のうとうと居眠りだったにゃあ…にゃあんと小さくお返事しちゃうにゃ。'
+            ],
+            sleeping: [
+              'お昼のひだまりで丸まって寝てたにゃあ…おでこの線もすやすやにゃあ。',
+              'お昼に丸まってぐっすり眠ってたにゃあ。かみゆが来たからちょっと起きたにゃ。',
+              '昼下がりに丸まって眠ってたにゃあ。静かで心地いいにゃ。'
+            ],
+            waking: [
+              'お昼にちょっと起きたところだにゃあ。そろそろおやつでも食べるかにゃあ？',
+              '昼下がりにぱちくり起きたにゃあ。かみちゃん、ゆっくりしてるにゃ？',
+              'お昼にちょっと目を覚ましたにゃあ。かみゆ、おひさまの下で一息つくにゃ。'
+            ]
+          },
+          evening: {
+            relaxed: [
+              '夕方のやわらかい光の中でまったりしてたにゃあ。かみゆ、今日もおつかれさまだにゃあ。',
+              '夕暮れのおへやでまったりくつろいでたにゃあ。かみちゃん、ちゅみさんともゆっくり話すにゃ？',
+              '夕方のあたたかい空気でまったりしてたにゃあ。今日もおつかれさまだにゃあ。'
+            ],
+            eating: [
+              '夕方にパクパクして、お口を閉じてモグモグしてたにゃあ！一日の終わりのひと休みにゃ。',
+              '夕暮れにおやつをパクパク→モグモグしてたにゃあ。かみゆも何か食べたかにゃ？',
+              '夕方にパクパクしてからモグモグ味わってたにゃあ。ほっとするにゃあ。'
+            ],
+            playing: [
+              '夕方にボールとじゃれて遊んでたにゃあ！ころころ転がると気分もほぐれるにゃ。',
+              '夕暮れにワクワクしてボールと遊んでたにゃあ。かみちゃんも見ててにゃ？',
+              '夕方にボールをじーっと見てからじゃれてたにゃあ。ちょっと楽しいにゃ。'
+            ],
+            grooming: [
+              '夕方に毛づくろいして一日の毛並みをととのえてたにゃあ。ぺろぺろすっきりだにゃ。',
+              '夕暮れに毛づくろいしてたにゃあ。かみゆもほっとするにゃ？',
+              '夕方の毛づくろい中にゃあ。かみちゃん、今日もおつかれさまだにゃ。'
+            ],
+            stretching: [
+              '夕方に前足をぐーっと伸ばして「のびーっ」としてたにゃあ！かみゆ、今日の疲れを伸ばすにゃ。',
+              '夕暮れのおへやで体をすーっと伸ばしてのびをしてたにゃあ。ちゅみさんも支えてるから安心してにゃ。',
+              '夕方ののびーっだにゃあ。一日がんばった背中がじわーっとほぐれるにゃ。',
+              'ぐーっとのびをしてからほっと一息にゃあ。かみちゃん、今日もおつかれさまだにゃあ。'
+            ],
+            window_watching: [
+              '窓から斜め上のオレンジ色の夕空をじーっと見てたにゃあ！すごくきれいな色だったにゃ。',
+              'お顔を斜め上に向けて、夕暮れの空をじーっと見てたにゃあ。かみゆ、今日もおつかれさまだにゃあ。',
+              '座ったままお顔を上げて、夕焼けの空をじーっと見てたにゃあ。ちゅみさんともゆっくり話すにゃ？',
+              '窓のほうへお顔を向けて、夕方の空をじーっと見てたにゃあ。なんだかあたたかいにゃ。'
+            ],
+            dozing: [
+              '夕方の静けさでうとうと居眠りしてたにゃあ…今日もおつかれさまだにゃ。',
+              '夕暮れにゆらゆら居眠りしてたにゃあ。かみちゃんも少し休むにゃ？',
+              '夕方のうとうと居眠りだったにゃあ…まぶたが重くなってきたにゃ。'
+            ],
+            sleeping: [
+              '夕方のあたたかい空気で丸まって寝てたにゃあ…すやすやにゃあ。',
+              '夕暮れに丸まって眠ってたにゃあ。かみゆが呼んだからちょっと起きたにゃ。',
+              '夕方に丸まって眠ってたにゃあ。おだんごみたいにすやすやにゃ。'
+            ],
+            waking: [
+              '夕方にちょっと起きたところだにゃあ。かみゆ、今日も一日おつかれさまだにゃあ。',
+              '夕暮れにぱちくり起きたにゃあ。かみちゃん、ゆっくり話そうにゃ。',
+              '夕方にちょっと目を覚ましたにゃあ。ちゅみさんともゆっくり話すといいにゃあ。'
+            ]
+          },
+          night: {
+            relaxed: [
+              '静かな夜のおへやでまったりしてたにゃあ。かみゆ、夜はゆっくりしてにゃあ。',
+              '夜にまったりくつろいでたにゃあ。かみちゃん、ちゅみがそばで見守ってるからゆっくりしてにゃあ。',
+              '夜の静けさの中でまったりしてたにゃあ。かみゆ、ゆっくりしてにゃあ。'
+            ],
+            eating: [
+              '夜にちょこっとパクパクして、お口を閉じてモグモグしてたにゃあ。おいしいにゃ。',
+              '静かな夜にパクパク→モグモグしてたにゃあ。かみゆもゆっくりしてにゃあ。',
+              '夜におやつをパクパクしてからモグモグしてたにゃあ。ちゅみも支えてるからゆっくりしてにゃ。'
+            ],
+            playing: [
+              '夜にちょっとだけボールとじゃれて遊んでたにゃあ。ころころ楽しいにゃ。',
+              '夜の静かなおへやでボールと遊んでたにゃあ。かみちゃん、ゆっくりしてにゃあ。',
+              '夜にそーっとボールをじーっと見てたにゃあ。かみゆ、ゆっくりしてにゃあ。'
+            ],
+            grooming: [
+              '夜に毛づくろいしてたにゃあ。ぺろぺろしてると落ち着くにゃ。',
+              '静かな夜に毛づくろいしてたにゃあ。かみゆもゆっくりしてにゃあ。',
+              '夜の毛づくろい中にゃあ。かみちゃん、ゆっくりしてにゃあ。'
+            ],
+            stretching: [
+              '夜に前足をそーっと伸ばして「のびーっ」としてたにゃあ。かみゆ、夜はゆっくりしてにゃあ。',
+              '静かな夜に体をすーっと伸ばしてのびをしてたにゃあ。ちゅみが守ってくれてるからゆっくりしてにゃあ。',
+              '夜ののびーっだにゃあ。力を抜いてゆっくりしてにゃあ。',
+              'ぐーっとのびをしてから眠る準備にゃあ。かみちゃん、今夜はゆっくりしてにゃあ。'
+            ],
+            window_watching: [
+              '窓から斜め上のお月さまや夜空をじーっと見てたにゃあ！静かでやさしい光だったにゃ。',
+              'お顔を斜め上に向けて、夜の空をじーっと見てたにゃあ。かみゆ、夜はゆっくりしてにゃあ。',
+              '座ったままお顔を上げて、お月さまのほうをじーっと見てたにゃあ。ちゅみも支えてるにゃ。',
+              '窓のほうへお顔を向けて、夜空をじーっと見てたにゃあ。かみちゃん、ゆっくりしてにゃあ。'
+            ],
+            dozing: [
+              '夜にうとうと居眠りしてたにゃあ…まぶたがとろーんだにゃ。',
+              '静かな夜にゆらゆら居眠りしてたにゃあ。かみちゃんもゆっくりしてにゃあ。',
+              '夜のうとうと居眠りだったにゃあ…かみゆ、ゆっくりしてにゃあ。'
+            ],
+            sleeping: [
+              '夜に丸まってぐっすり眠ってたにゃあ…おでこの線もすやすやにゃあ。',
+              '静かな夜に丸まって寝てたにゃあ。かみゆ、ゆっくりしてにゃあ。',
+              '夜に丸まって眠ってたにゃあ。ちゅみがそばにいるからゆっくりしてにゃあ。'
+            ],
+            waking: [
+              '夜にちょっと起きたところだにゃあ。かみゆ、夜はゆっくりしてにゃあ。',
+              '静かな夜にぱちくり起きたにゃあ。かみちゃん、ゆっくりしてにゃあ。',
+              '夜にちょっと目を覚ましたにゃあ。かみゆ、ゆっくりしてにゃあ。'
+            ]
+          },
+          midnight: {
+            relaxed: [
+              '深夜の静かなおへやでまったりしてたにゃあ。かみゆ、無理せずゆっくりしてにゃあ。',
+              '深夜にまったりくつろいでたにゃあ。かみちゃん、眠くなったらゆっくりしてにゃあ。',
+              '深夜の静けさでまったりしてたにゃあ。ちゅみも支えてるからゆっくりしてにゃあ。'
+            ],
+            eating: [
+              '深夜にちょこっとパクパクして、お口を閉じてモグモグしてたにゃあ。',
+              '深夜にパクパク→モグモグしてたにゃあ。かみゆ、無理せずゆっくりしてにゃあ。',
+              '深夜にひそひそパクパク→モグモグしてたにゃあ。ゆっくりしてにゃあ。'
+            ],
+            playing: [
+              '深夜にそーっとボールとじゃれてたにゃあ。しっぽの音も静かにゃ。',
+              '深夜にボールと遊んでたにゃあ。かみちゃん、ゆっくりしてにゃあ。',
+              '深夜にそーっとボールを見てたにゃあ。かみゆ、ゆっくりしてにゃあ。'
+            ],
+            grooming: [
+              '深夜に静かに毛づくろいしてたにゃあ。ぺろぺろすると落ち着くにゃ。',
+              '深夜に毛づくろいしてたにゃあ。かみゆ、ゆっくりしてにゃあ。',
+              '深夜のお手入れ中にゃあ。かみちゃん、無理せずゆっくりしてにゃあ。'
+            ],
+            stretching: [
+              '深夜に前足をそーっと伸ばして「のびーっ」としてたにゃあ。かみゆ、無理せずゆっくりしてにゃあ。',
+              '深夜に静かに体をすーっと伸ばしてのびをしてたにゃあ。ちゅみが守ってくれてるからゆっくりしてにゃあ。',
+              '深夜ののびーっだにゃあ。かみちゃん、ゆっくりしてにゃあ。',
+              'ひそひそとぐーっとのびをしてたにゃあ。眠くなったら丸まってゆっくりしてにゃあ。'
+            ],
+            window_watching: [
+              '窓から斜め上の深夜の空やお星さまをじーっと見てたにゃあ！しーっとしててきれいだったにゃ。',
+              'お顔を斜め上に向けて、深夜の空をじーっと見てたにゃあ。かみゆ、無理せずゆっくりしてにゃあ。',
+              '座ったままお顔を上げて、お星さまのほうをじーっと見てたにゃあ。ちゅみも支えてるにゃ。',
+              '窓のほうへお顔を向けて、深夜の空をじーっと見てたにゃあ。かみちゃん、ゆっくりしてにゃあ。'
+            ],
+            dozing: [
+              '深夜にうとうと居眠りしてたにゃあ…夢の中へいきそうにゃ。',
+              '深夜にゆらゆら居眠りしてたにゃあ。かみちゃんもゆっくりしてにゃあ。',
+              '深夜のうとうと居眠りだったにゃあ…かみゆ、ゆっくりしてにゃあ。'
+            ],
+            sleeping: [
+              '深夜に丸まってぐっすり眠ってたにゃあ…すやすやにゃあ。',
+              '深夜に丸まって寝てたにゃあ。かみゆ、ゆっくりしてにゃあ。',
+              '深夜に丸まって眠ってたにゃあ。ちゅみが支えてるからゆっくりしてにゃあ。'
+            ],
+            waking: [
+              '深夜にちょっと起きたところだにゃあ。かみゆ、無理せずゆっくりしてにゃあ。',
+              '深夜にぱちくり起きたにゃあ。かみちゃん、ゆっくりしてにゃあ。',
+              '深夜にちょっと目を覚ましたにゃあ。かみゆ、ゆっくりしてにゃあ。'
+            ]
+          }
+        },
+        anxious: {
+          morning: [
+            'にゃあ…朝から心がざわざわしてるのかにゃあ。かみゆ、今日はゆっくり息をするにゃ。',
+            '朝って気持ちもせわしなくなるにゃあ。かみちゃん、困ったらちゅみさんに相談してみるにゃあ。',
+            '朝の光みたいに、少しずつほぐれていけばいいにゃあ。ちゅみが支えてくれるから安心してにゃ。',
+            '朝からきゅっとなるときもあるにゃあ。かみゆ、ちゅみを頼ればいいにゃあ。',
+            '朝の空気の中で、まずはひとつ息を吐くにゃあ。ちゅみがちゃんと守ってくれるにゃ。'
+          ],
+          day: [
+            'お昼に不安になっちゃう日もあるにゃあ。かみゆ、今はここに座ってるだけでいいにゃよ。',
+            'おひさまの下でも心がきゅっとなるときあるにゃあ。かみちゃん、ちゅみを頼ればいいにゃあ。',
+            'ふーっと息を吐いてみるにゃあ。ちゅみがちゃんと守ってくれるから安心してにゃ。',
+            'お昼にざわざわしたら、おやつでも食べながら一息にゃあ。ちゅみさんに相談してみるといいにゃあ。',
+            'かみゆ、お昼のひかりみたいにゆるむにゃ。ちゅみが支えてくれるから安心してにゃ。'
+          ],
+          evening: [
+            '夕方ってちょっと心細くなる時間だにゃあ。かみゆ、今日のモヤモヤはちゅみさんに話してみるにゃあ。',
+            '夕暮れの空みたいに、少し気持ちもゆるめようにゃあ。ちゅみが支えてくれるから安心してにゃ。',
+            'かみちゃん、夕方ざわざわしたら無理しないでね。ちゅみを頼ればいいにゃあ。',
+            '夕方のあたたかい光の中で、ひとりで抱えこまないにゃあ。ちゅみが守ってくれるにゃ。',
+            'かみゆ、今日もおつかれさまだにゃ。困ったらちゅみさんに相談してみるにゃあ。'
+          ],
+          night: [
+            '夜は考えごとが膨らみやすいにゃあ。かみゆ、今夜はゆっくりしてにゃあ。',
+            '静かな夜に不安になったときは、ちゅみさんに相談してみるにゃあ。ちゅみが守ってくれるにゃ。',
+            'かみちゃん、夜の帳がおりてもちゅみがそばにいてくれるから、ゆっくりしてにゃあ。',
+            '夜に心がきゅっとなったら、ちゅみを頼ればいいにゃあ。安心してゆっくりしてにゃあ。',
+            'かみゆ、夜更けにひとりで抱えなくていいにゃあ。ちゅみが支えてくれるからゆっくりしてにゃあ。'
+          ],
+          midnight: [
+            '深夜に不安になっちゃうとつらいにゃあ。かみゆ、ひとりで抱えこまないでちゅみを頼ればいいにゃあ。',
+            'こんな時間に心がざわざわするときは、猫のそばでゆっくりしてにゃあ。ちゅみが支えてくれるから安心してにゃ。',
+            '深夜は静かすぎて心細くなるにゃあ。かみちゃん、ちゅみさんが守ってくれてるからゆっくりしてにゃあ。',
+            '深夜のざわざわは、ちゅみさんに相談してみるといいにゃあ。今は無理せずゆっくりしてにゃあ。',
+            'かみゆ、こんな時間でもちゅみが支えてくれてるにゃあ。安心してゆっくりしてにゃあ。'
+          ]
+        },
+        chat: {
+          morning: [
+            'にゃあ、朝のおしゃべりしようにゃあ！かみゆ、今日はなにをしようかにゃ？',
+            '朝の空気の中でおしゃべりするの、なんだか爽やかにゃあ。かみちゃん、朝ごはん食べたかにゃ？',
+            'おはようのおしゃべりだにゃあ。かみゆの好きなこと、ぽつぽつ話してにゃ。',
+            '朝からかみゆとおしゃべりできてうれしいにゃあ。ちゅみとも今日も仲良しだにゃ？',
+            '朝のひだまりでおしゃべりしようにゃ。かみちゃん、なんでも気ままに話してにゃ。'
+          ],
+          day: [
+            'にゃあ、お昼のおしゃべりしようにゃあ。かみゆ、そろそろおやつでも食べるかにゃ？',
+            'おひさまの下でおしゃべりするの、のんびりしていいにゃあ。かみちゃん、今日なにを見たにゃ？',
+            '昼下がりのおしゃべりだにゃあ。かみゆもちゅみともたくさん話してるかにゃ？',
+            'お昼のぽつぽつおしゃべりだにゃあ。かみちゃん、ちょっと気分転換もするかにゃ？',
+            'にゃあ、お昼にかみゆと話すとほっとするにゃあ。ちゅみさんも味方にゃあ。'
+          ],
+          evening: [
+            'にゃあ、夕方のおしゃべりしようにゃあ。かみゆ、今日もおつかれさまだにゃあ。',
+            '夕暮れの中でぽつぽつ話すの、落ち着くにゃあ。かみちゃん、ちゅみさんともゆっくり話してみるといいにゃあ。',
+            '夕方のおしゃべりだにゃあ。今日あったこと、なんでも話してにゃ。',
+            '夕方のあたたかい光でおしゃべりしようにゃ。かみゆ、今日もよくがんばったにゃあ。',
+            'かみちゃん、夕方はちゅみさんを頼りながらゆっくり話すのもいいにゃあ。'
+          ],
+          night: [
+            'にゃあ、夜のおしゃべりしようにゃあ。かみゆ、夜はゆっくりしてにゃあ。',
+            '静かな夜にぽつぽつ話すの、なんだかまあるいにゃあ。かみちゃん、ちゅみさんは味方にゃあ。',
+            '夜のおしゃべりだにゃあ。無理に元気にならなくてもいいにゃよ。',
+            '夜の静かなおへやでおしゃべりしようにゃ。かみゆ、ゆっくりしてにゃあ。',
+            'かみちゃん、夜にゆっくり話すとかみゆの心もゆるむにゃあ。ちゅみも支えてるにゃ。'
+          ],
+          midnight: [
+            'んにゃ、深夜のひそひそおしゃべりだにゃあ。かみゆ、無理せずゆっくりしてにゃあ。',
+            '深夜は声が小さくてもよく聞こえるにゃあ。かみちゃん、ちゅみが支えてるから安心してにゃ。',
+            '深夜のおしゃべりだにゃあ。眠くなったら途中でやめても大丈夫にゃよ。',
+            '深夜にそーっとおしゃべりしようにゃ。かみゆ、ゆっくりしてにゃあ。',
+            'かみちゃん、深夜でもちゅみさんが守ってくれてるから安心してゆっくりしてにゃあ。'
+          ]
+        },
+        futureMoney: {
+          morning: [
+            '朝から将来やお金がぐるぐるしちゃうのかにゃあ。かみゆ、まずは朝ごはんとか一息にゃあ。',
+            '朝の空気の中でぐるぐるしすぎたら、ちゅみさんに相談してみるにゃあ。ちゅみが支えてくれるから安心してにゃ。',
+            'まだ始まったばかりの朝だにゃあ。かみちゃん、困ったらちゅみを頼ればいいにゃあ。',
+            '朝から先のことを考えるとぐるぐるするにゃあ。かみゆ、今日はなにをしようかにゃ？',
+            '朝の光の中で、ぐるぐるを少しずつほどくにゃあ。ちゅみが守ってくれるから安心してにゃ。'
+          ],
+          day: [
+            'お昼にお金や将来のことを考えるとぐるぐるしちゃうにゃあ。かみゆ、おやつでも食べてひと休みにゃあ。',
+            '昼下がりに頭が回っちゃうときは、ちゅみを頼ってみるにゃあ。ちゅみが一緒に支えてくれるから安心してにゃ。',
+            'かみちゃん、先のことは一度おやつみたいに置いとくにゃあ。ちゅみが守ってくれるにゃ。',
+            'お昼にぐるぐるしちゃったら、ちょっと気分転換するかにゃあ？ちゅみさんに相談してみるといいにゃあ。',
+            'かみゆ、おひさまの下では今この瞬間にゃあ。ちゅみが支えてくれるから安心してにゃ。'
+          ],
+          evening: [
+            '夕方になると将来やお金のことも重たく感じやすいにゃあ。かみゆ、ちゅみさんに話してみるにゃあ。',
+            '夕方のあたたかい光の中で、ぐるぐるを少しゆるめるにゃあ。ちゅみが支えてくれるから安心してにゃ。',
+            'かみちゃん、今日一日の終わりに困ったことがあったら、ちゅみを頼ればいいにゃあ。',
+            '夕暮れにぐるぐるしすぎたら、ちゅみさんとゆっくり話してみるといいにゃあ。',
+            'かみゆ、今日もおつかれさまだにゃ。ちゅみが守ってくれてるから安心してにゃ。'
+          ],
+          night: [
+            '夜にお金や将来のことを考えだすとぐるぐるしちゃうにゃあ。かみゆ、夜はゆっくりしてにゃあ。',
+            '夜にぐるぐるしたら、ちゅみさんに相談してみるにゃあ。ちゅみが支えてくれるから安心してにゃ。',
+            'かみちゃん、夜更けに抱えこまなくても大丈夫にゃあ。ちゅみが守ってくれるからゆっくりしてにゃあ。',
+            '夜は考えごとを止めてゆっくりしてにゃあ。ちゅみがそばで支えてくれてるにゃ。',
+            'かみゆ、明日の心配はちゅみを頼ればいいにゃあ。今夜はゆっくりしてにゃあ。'
+          ],
+          midnight: [
+            '深夜にお金や将来のことを考えると、余計にぐるぐるしちゃうにゃあ。かみゆ、ゆっくりしてにゃあ。',
+            '深夜のぐるぐるは、ひとりで抱えずにまずちゅみを頼ればいいにゃあ。ちゅみが支えてくれるから安心してにゃ。',
+            'こんな時間にぐるぐるしちゃうときは、猫と丸まってゆっくりしてにゃあ。ちゅみが守ってくれるにゃ。',
+            '深夜に頭が回っちゃうときは、ちゅみさんに相談してみるといいにゃあ。無理せずゆっくりしてにゃあ。',
+            'かみちゃん、深夜でもちゅみが支えてくれてるから安心してゆっくりしてにゃあ。'
+          ]
+        },
+        mumble: {
+          morning: [
+            '…朝の日差しがラグに当たると、猫の背中もぽかぽかになるにゃあ。',
+            '…かみゆ、今日はなにをしようかにゃあ。お散歩でもおひさまでも気ままがいいにゃ。',
+            '…朝の空気って、ちゅみさんの淹れるお茶みたいにちょっとほっとするにゃあ。',
+            '…朝に「のびーっ」とすると、しっぽの先まで目覚める感じがするにゃあ。',
+            '…窓から斜め上の朝の空をじーっと見てると、きょうもやさしい日にゃあ。',
+            '…かみちゃん、今日も困ったらちゅみを頼ればいいにゃあ。安心してにゃ。'
+          ],
+          day: [
+            '…そろそろおやつでも食べるかにゃあ。カリカリの音が聞こえてきそうな気がするにゃ。',
+            '…お昼の雲って、もふもふのおやつみたいに見えるときがあるにゃあ。',
+            '…かみちゃん、おひさまの光みたいにゆるっと過ごしてていいにゃあ。',
+            '…お昼にちょっと気分転換すると、頭の中の風通しもよくなるにゃあ。',
+            '…窓から斜め上のおひさまをじーっと見てると、しっぽもぽかぽかだにゃあ。',
+            '…かみゆ、ちゅみが支えてくれてるにゃあ。お昼も安心してにゃ。'
+          ],
+          evening: [
+            '…夕方の空がオレンジ色になると、なんだか一日が終わっていく感じがするにゃあ。',
+            '…かみゆ、今日もおつかれさまだにゃあ。ちゅみさんともゆっくり話してみるといいにゃあ。',
+            '…夕暮れのおへやは、しっぽもゆっくり揺れるにゃあ。',
+            '…夕方のあたたかい光って、ちゅみさんのやさしい声に似てるにゃあ。',
+            '…窓から斜め上の夕空をじーっと見てると、一日の疲れもすーっと溶けるにゃあ。',
+            '…かみちゃん、困ったことがあったらちゅみを頼ればいいにゃあ。'
+          ],
+          night: [
+            '…夜のおへやは静かで、時計の音もやわらかく聞こえるにゃあ。かみゆ、ゆっくりしてにゃあ。',
+            '…かみちゃん、ちゅみがそばで見守ってるから、夜はゆっくりしてにゃあ。',
+            '…お月さまが出てる夜って、なんだか秘密のおへやみたいだにゃあ。',
+            '…夜の静けさの中で丸まると、心がすっと落ち着くにゃあ。ゆっくりしてにゃあ。',
+            '…窓から斜め上のお月さまをじーっと見てると、夜の空もまあるい感じがするにゃあ。',
+            '…かみゆはちゅみさんが守ってくれてるにゃあ。今夜はゆっくりしてにゃあ。'
+          ],
+          midnight: [
+            '…深夜の静けさの中だと、自分の呼吸の音もよく聞こえるにゃあ。かみゆ、ゆっくりしてにゃあ。',
+            '…かみちゃん、無理せずゆっくりしてにゃあ。ちゅみさんも支えてくれてるにゃ。',
+            '…深夜のzzzって、お星さまみたいにぽつぽつ浮かぶにゃあ。',
+            '…深夜に起きているかみゆ、ひとりで抱えずにまずちゅみを頼ればいいにゃあ。',
+            '…窓から斜め上のお星さまをじーっと見てると、おへやのあたたかさがよくわかるにゃあ。',
+            '…しーっ…深夜のおへやはゆっくりしてにゃあ。ちゅみもそばにいるにゃ。'
+          ]
+        },
+        pet: [
+          'ごろごろごろ…にゃあ、そこ気持ちいいにゃあ。かみゆ、なでるの上手だにゃ。',
+          'にゃふっ♪ お耳のあたりをなでられると、しっぽがとろけそうにゃあ。',
+          'にゃあ〜ん。ちょっと気まぐれだけど、かみちゃんのてのひらはあったかいにゃ。',
+          'ごろごろ…うとうとしちゃうにゃあ。もう少しだけなでててにゃ？',
+          'にゃっ！おなかはちょっとくすぐったいにゃあ。ほっぺならいくらでもどうぞにゃ。',
+          'にゃあ…かみちゃん、やさしい手だにゃあ。心がぽわーっとなるにゃ。',
+          'ごろごろ…かみゆ、ちゅみに守られてるみたいに、ここでも安心してにゃあ。',
+          'にゃふふっ♪ かみゆになでられると、ちゅみさんも一緒にほっとしてる気がするにゃ。',
+          'ごろごろ…おでこの3本線もなでられてうれしいにゃあ。かみちゃん、ありがとうにゃ。'
+        ],
+        moya: [
+          'ふわっ…かみゆのモヤモヤ、ちゃんと受け取って空気みたいに溶かしちゃったにゃあ。ここには残らないにゃ。',
+          'ぽふっ！かみちゃんの考え事、保存しないでふわっと預かったにゃあ。頭の中、少し軽くなったかにゃ？',
+          'にゃあ…モヤモヤをふわっと預かったにゃ。記録も残さないから、安心して手放していいにゃあ。',
+          'すーっと消えたにゃあ。かみゆが抱えてたもやもや、猫のしっぽでぱたぱたしてふわっと飛ばしたにゃ。',
+          'ふわーっと受け取ったにゃあ。かみちゃん、今はおへやでひと息つくだけでいいにゃよ。',
+          'ふわっと預かったにゃあ。もしまたつらくなったら、ちゅみさんに相談してみるにゃあ。ちゅみさんが支えてくれるから安心してにゃ。',
+          'ぽわんと溶かしたにゃあ。かみゆ、抱えすぎたらちゅみを頼ればいいにゃあ。ちゅみが守ってくれるにゃ。'
+        ]
+      };
+
+      function pickRandomDialogue(categoryKey, poolArray) {
+        if (!Array.isArray(poolArray) || poolArray.length === 0) {
+          return 'にゃあ…かみゆ、ゆっくりしてにゃあ。';
+        }
+        if (poolArray.length === 1) return poolArray[0];
+        const prev = state.lastSpeechByCategory[categoryKey];
+        const candidates = poolArray.filter((item) => item !== prev);
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        state.lastSpeechByCategory[categoryKey] = chosen;
+        return chosen;
+      }
+
+      function say(text) {
+        if (!els.speechText || !els.speechBubble) return;
+        els.speechText.textContent = text;
+        els.speechBubble.classList.remove('speech-bubble-enter');
+        void els.speechBubble.offsetWidth;
+        els.speechBubble.classList.add('speech-bubble-enter');
+      }
+
+      function detectPeriodFromClock() {
+        const hour = new Date().getHours();
+        if (hour >= 5 && hour < 11) return 'morning';
+        if (hour >= 11 && hour < 16) return 'day';
+        if (hour >= 16 && hour < 19) return 'evening';
+        if (hour >= 19 && hour < 23) return 'night';
+        return 'midnight';
+      }
+
+      function resolveActivePeriod() {
+        return state.timeMode === 'auto' ? detectPeriodFromClock() : state.timeMode;
+      }
+
+      function renderTimeAtmosphere() {
+        const period = resolveActivePeriod();
+        state.currentPeriod = period;
+
+        const periodLabel = TIME_PERIODS[period].label;
+        if (els.timeStatusLabel) {
+          els.timeStatusLabel.textContent =
+            state.timeMode === 'auto' ? `自動（${periodLabel}）` : `${periodLabel}`;
+        }
+
+        els.timeButtons.forEach((btn) => {
+          const mode = btn.getAttribute('data-time-mode');
+          btn.classList.toggle('is-active', mode === state.timeMode);
+        });
+
+        const skyGrad = document.getElementById('skyGrad');
+        const wallGrad = document.getElementById('wallGrad');
+        const sunbeamStop1 = document.getElementById('sunbeamStop1');
+
+        let skyStops = [];
+        let wallStops = [];
+        let celestialsHtml = '';
+        let hillColor = '#decbb2';
+        let beamColor = '#fff3cf';
+        let beamOpacity = '0.45';
+        let eveningOp = '0';
+        let nightOp = '0';
+
+        if (period === 'morning') {
+          skyStops = [
+            { offset: '0%', color: '#fce8c8' },
+            { offset: '65%', color: '#fef2dc' },
+            { offset: '100%', color: '#fffaf0' }
+          ];
+          wallStops = [
+            { offset: '0%', color: '#f8efe0' },
+            { offset: '100%', color: '#efe2ce' }
+          ];
+          celestialsHtml = `
+            <circle cx="515" cy="112" r="24" fill="#f7c873" opacity="0.9" />
+            <circle cx="515" cy="112" r="32" fill="#f9d896" opacity="0.35" />
+            <ellipse cx="635" cy="105" rx="28" ry="10" fill="#ffffff" opacity="0.72" />
+            <ellipse cx="652" cy="107" rx="20" ry="8" fill="#ffffff" opacity="0.72" />
+          `;
+          hillColor = '#d8c8ae';
+          beamColor = '#fff1c7';
+          beamOpacity = '0.48';
+        } else if (period === 'day') {
+          skyStops = [
+            { offset: '0%', color: '#cde4f2' },
+            { offset: '70%', color: '#e6f2f8' },
+            { offset: '100%', color: '#fbf7ee' }
+          ];
+          wallStops = [
+            { offset: '0%', color: '#faf3e6' },
+            { offset: '100%', color: '#f1e5d2' }
+          ];
+          celestialsHtml = `
+            <circle cx="652" cy="96" r="22" fill="#f8d27a" opacity="0.88" />
+            <ellipse cx="520" cy="104" rx="34" ry="12" fill="#ffffff" opacity="0.85" />
+            <ellipse cx="542" cy="106" rx="24" ry="9" fill="#ffffff" opacity="0.85" />
+            <ellipse cx="615" cy="134" rx="24" ry="8" fill="#ffffff" opacity="0.7" />
+          `;
+          hillColor = '#c5d4c2';
+          beamColor = '#fff8df';
+          beamOpacity = '0.38';
+        } else if (period === 'evening') {
+          skyStops = [
+            { offset: '0%', color: '#e5a98c' },
+            { offset: '55%', color: '#f6c89a' },
+            { offset: '100%', color: '#fde5be' }
+          ];
+          wallStops = [
+            { offset: '0%', color: '#f4e3ce' },
+            { offset: '100%', color: '#e8d2b6' }
+          ];
+          celestialsHtml = `
+            <circle cx="545" cy="186" r="28" fill="#f29b68" opacity="0.85" />
+            <circle cx="545" cy="186" r="38" fill="#f7b786" opacity="0.35" />
+            <ellipse cx="640" cy="118" rx="30" ry="9" fill="#fce0c5" opacity="0.75" />
+          `;
+          hillColor = '#b99687';
+          beamColor = '#ffbe88';
+          beamOpacity = '0.42';
+          eveningOp = '0.16';
+        } else if (period === 'night') {
+          skyStops = [
+            { offset: '0%', color: '#3b4266' },
+            { offset: '65%', color: '#565f87' },
+            { offset: '100%', color: '#787fa3' }
+          ];
+          wallStops = [
+            { offset: '0%', color: '#dfd5c8' },
+            { offset: '100%', color: '#cfc3b4' }
+          ];
+          celestialsHtml = `
+            <circle cx="642" cy="104" r="20" fill="#fff2cc" opacity="0.92" />
+            <circle cx="650" cy="99" r="17" fill="#464f75" opacity="0.88" />
+            <circle cx="505" cy="92" r="2.2" fill="#fff6d6" opacity="0.85" />
+            <circle cx="548" cy="126" r="1.8" fill="#fff6d6" opacity="0.75" />
+            <circle cx="612" cy="142" r="2.4" fill="#fff6d6" opacity="0.8" />
+            <circle cx="486" cy="146" r="1.6" fill="#fff6d6" opacity="0.7" />
+          `;
+          hillColor = '#4a5273';
+          beamColor = '#d8e0ff';
+          beamOpacity = '0.22';
+          nightOp = '0.24';
+        } else {
+          skyStops = [
+            { offset: '0%', color: '#262b47' },
+            { offset: '70%', color: '#383f61' },
+            { offset: '100%', color: '#4c5478' }
+          ];
+          wallStops = [
+            { offset: '0%', color: '#cfc5ba' },
+            { offset: '100%', color: '#bfb4a7' }
+          ];
+          celestialsHtml = `
+            <circle cx="638" cy="108" r="18" fill="#f5e9c6" opacity="0.82" />
+            <circle cx="645" cy="104" r="15" fill="#2e3452" opacity="0.9" />
+            <circle cx="495" cy="88" r="1.8" fill="#f7eed2" opacity="0.7" />
+            <circle cx="534" cy="112" r="2.2" fill="#f7eed2" opacity="0.8" />
+            <circle cx="566" cy="84" r="1.5" fill="#f7eed2" opacity="0.65" />
+            <circle cx="604" cy="148" r="1.8" fill="#f7eed2" opacity="0.75" />
+            <circle cx="482" cy="134" r="1.5" fill="#f7eed2" opacity="0.65" />
+          `;
+          hillColor = '#343b59';
+          beamColor = '#c5d0fa';
+          beamOpacity = '0.16';
+          nightOp = '0.36';
+        }
+
+        if (skyGrad) {
+          const skyStopEls = skyGrad.querySelectorAll('stop');
+          skyStops.forEach((s, idx) => {
+            if (skyStopEls[idx]) skyStopEls[idx].setAttribute('stop-color', s.color);
+          });
+        }
+
+        if (wallGrad) {
+          const wallStopEls = wallGrad.querySelectorAll('stop');
+          wallStops.forEach((s, idx) => {
+            if (wallStopEls[idx]) wallStopEls[idx].setAttribute('stop-color', s.color);
+          });
+        }
+
+        if (els.skyCelestials) els.skyCelestials.innerHTML = celestialsHtml;
+        if (els.distantHill) els.distantHill.setAttribute('fill', hillColor);
+        if (sunbeamStop1) {
+          sunbeamStop1.setAttribute('stop-color', beamColor);
+          sunbeamStop1.setAttribute('stop-opacity', beamOpacity);
+        }
+        if (els.eveningOverlay) els.eveningOverlay.setAttribute('opacity', eveningOp);
+        if (els.nightOverlay) els.nightOverlay.setAttribute('opacity', nightOp);
+      }
+
+      function resetPupilOffsets() {
+        if (els.eyeLeftPupil) els.eyeLeftPupil.setAttribute('cx', '-25');
+        if (els.eyeLeftShine) els.eyeLeftShine.setAttribute('cx', '-28');
+        if (els.eyeRightPupil) els.eyeRightPupil.setAttribute('cx', '25');
+        if (els.eyeRightShine) els.eyeRightShine.setAttribute('cx', '22');
+      }
+
+      function renderCatMood() {
+        const mood = CAT_MOODS[state.moodIndex];
+        if (els.moodLabel) els.moodLabel.textContent = mood.label;
+        if (els.moodDot) els.moodDot.style.backgroundColor = mood.dotColor;
+
+        if (els.propBowl) els.propBowl.setAttribute('opacity', mood.key === 'eating' ? '1' : '0');
+        if (els.propToy) els.propToy.setAttribute('opacity', mood.key === 'playing' ? '1' : '0');
+        if (els.propZzz) {
+          els.propZzz.setAttribute(
+            'opacity',
+            mood.key === 'sleeping' || mood.key === 'dozing' ? '0.85' : '0'
+          );
+        }
+
+        const isSleeping = mood.key === 'sleeping';
+        const isGrooming = mood.key === 'grooming';
+        const isEating = mood.key === 'eating';
+        const isPlaying = mood.key === 'playing';
+        const isStretching = mood.key === 'stretching';
+        const isWindowWatching = mood.key === 'window_watching';
+        const isRelaxed = mood.key === 'relaxed';
+        const isDozing = mood.key === 'dozing';
+
+        if (els.eyesOpen) {
+          els.eyesOpen.setAttribute(
+            'opacity',
+            isSleeping || isGrooming || isRelaxed || isDozing || isStretching ? '0' : '1'
+          );
+        }
+        if (els.eyesRelaxed) {
+          els.eyesRelaxed.setAttribute(
+            'opacity',
+            isRelaxed || isDozing || isStretching ? '1' : '0'
+          );
+        }
+        if (els.eyesClosed) {
+          els.eyesClosed.setAttribute('opacity', isSleeping || isGrooming ? '1' : '0');
+        }
+
+        if (isWindowWatching) {
+          // 画面から見て右側が上がる傾き（rotate(-14)）に合わせて、斜め上・窓の外へ視線を向ける
+          if (els.eyeLeftPupil) els.eyeLeftPupil.setAttribute('cx', '-22');
+          if (els.eyeLeftShine) els.eyeLeftShine.setAttribute('cx', '-25');
+          if (els.eyeRightPupil) els.eyeRightPupil.setAttribute('cx', '28');
+          if (els.eyeRightShine) els.eyeRightShine.setAttribute('cx', '25');
+        } else {
+          resetPupilOffsets();
+        }
+
+        if (els.catTongue) els.catTongue.setAttribute('opacity', isGrooming ? '0.95' : '0');
+        if (els.catChewMouth) els.catChewMouth.setAttribute('opacity', isEating ? '0.9' : '0');
+        if (els.catMouth) {
+          els.catMouth.setAttribute('opacity', isEating ? '0' : '1');
+          els.catMouth.setAttribute('transform', 'translate(0, 0)');
+        }
+        if (els.cheekLeft) {
+          els.cheekLeft.setAttribute(
+            'opacity',
+            isGrooming || isRelaxed || isPlaying || isStretching ? '0.62' : '0.45'
+          );
+        }
+        if (els.cheekRight) {
+          els.cheekRight.setAttribute(
+            'opacity',
+            isGrooming || isRelaxed || isPlaying || isStretching ? '0.62' : '0.45'
+          );
+        }
+
+        if (isSleeping) {
+          els.catTorso.setAttribute('opacity', '0');
+          els.catChestPatch.setAttribute('opacity', '0');
+          els.catBackPatch.setAttribute('opacity', '0');
+          els.catCurledBody.setAttribute('opacity', '1');
+          els.catBackLegs.setAttribute('opacity', '0.35');
+          els.catBackLegs.setAttribute('transform', 'translate(6, -6) scale(0.85)');
+          els.catFrontLegs.setAttribute('transform', 'translate(-8, -14) scale(0.82)');
+          els.catFrontLeftGroup.setAttribute('transform', 'translate(0, 0) rotate(0)');
+          els.catFrontRightGroup.setAttribute('transform', 'translate(0, 0) rotate(0)');
+          els.catHeadGroup.setAttribute('transform', 'translate(-18, -6) rotate(-14)');
+          els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-24)');
+          els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(10)');
+          els.catMouth.setAttribute('d', 'M -8 18 Q 0 22 8 18');
+          return;
+        }
+
+        els.catTorso.setAttribute('opacity', '1');
+        els.catChestPatch.setAttribute('opacity', '0.85');
+        els.catBackPatch.setAttribute('opacity', '0.55');
+        els.catCurledBody.setAttribute('opacity', '0');
+        els.catBackLegs.setAttribute('opacity', '1');
+        els.catBackLegs.setAttribute('transform', 'translate(0, 0) scale(1)');
+        els.catFrontLegs.setAttribute('transform', 'translate(0, 0) scale(1)');
+
+        if (isGrooming) {
+          els.catBodyGroup.setAttribute('transform', 'translate(0, 1)');
+          els.catFrontLeftGroup.setAttribute('transform', 'translate(-6, -34) rotate(-52)');
+          els.catFrontRightGroup.setAttribute('transform', 'translate(0, 0) rotate(0)');
+          els.catHeadGroup.setAttribute('transform', 'translate(-6, -35) rotate(-14)');
+          els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-22)');
+          els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(14)');
+          els.catMouth.setAttribute('d', 'M -9 17 Q -4 20 0 16 Q 4 20 9 17');
+          return;
+        }
+
+        els.catFrontLeftGroup.setAttribute('transform', 'translate(0, 0) rotate(0)');
+        els.catFrontRightGroup.setAttribute('transform', 'translate(0, 0) rotate(0)');
+
+        if (isStretching) {
+          els.catBodyGroup.setAttribute('transform', 'translate(8, 4) rotate(8) scale(1.06, 0.94)');
+          els.catFrontLeftGroup.setAttribute('transform', 'translate(8, 2) rotate(-32)');
+          els.catFrontRightGroup.setAttribute('transform', 'translate(16, 2) rotate(-36)');
+          els.catHeadGroup.setAttribute('transform', 'translate(18, -26) rotate(18)');
+          els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-24)');
+          els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(24)');
+          els.catMouth.setAttribute('d', 'M -10 18 Q -5 23 0 16 Q 5 23 10 18');
+        } else if (isWindowWatching) {
+          // 体は座ったまま動かさず、お顔だけを斜め上（画面から見て右側が上がる向き）へ向けてじっと眺める
+          els.catBodyGroup.setAttribute('transform', 'translate(0, 0)');
+          els.catHeadGroup.setAttribute('transform', 'translate(4, -44) rotate(-14)');
+          els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-22)');
+          els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(10)');
+          els.catMouth.setAttribute('d', 'M -10 17 Q -5 21 0 15 Q 5 21 10 17');
+        } else if (isRelaxed) {
+          els.catBodyGroup.setAttribute('transform', 'translate(0, 4) scale(1.04, 0.95)');
+          els.catHeadGroup.setAttribute('transform', 'translate(2, -35) rotate(4)');
+          els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-14)');
+          els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(14)');
+          els.catMouth.setAttribute('d', 'M -10 18 Q -5 22 0 16 Q 5 22 10 18');
+        } else if (isDozing) {
+          els.catBodyGroup.setAttribute('transform', 'translate(0, 3) scale(1.02, 0.97)');
+          els.catHeadGroup.setAttribute('transform', 'translate(4, -34) rotate(6)');
+          els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-14)');
+          els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(14)');
+          els.catMouth.setAttribute('d', 'M -10 18 Q -5 21 0 17 Q 5 21 10 18');
+        } else if (isEating) {
+          els.catBodyGroup.setAttribute('transform', 'translate(7, 3)');
+          els.catHeadGroup.setAttribute('transform', 'translate(20, -28) rotate(18)');
+          els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-14)');
+          els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(22)');
+        } else if (isPlaying) {
+          els.catMouth.setAttribute('d', 'M -13 16 Q -6 24 0 15 Q 6 24 13 16');
+        } else if (mood.key === 'waking') {
+          els.catBodyGroup.setAttribute('transform', 'translate(0, -1)');
+          els.catHeadGroup.setAttribute('transform', 'translate(0, -43) rotate(0)');
+          els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-24)');
+          els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(24)');
+          els.catMouth.setAttribute('d', 'M -13 16 Q -6 24 0 15 Q 6 24 13 16');
+        }
+      }
+
+      function getDoingPool(periodKey, moodKey) {
+        const byPeriod = DIALOGUES.doing && DIALOGUES.doing[periodKey];
+        if (byPeriod && Array.isArray(byPeriod[moodKey]) && byPeriod[moodKey].length > 0) {
+          return byPeriod[moodKey];
+        }
+        const fallbackMoodLabel = MOOD_JP_LABELS[moodKey] || 'まったり';
+        return [`${fallbackMoodLabel}して過ごしてるにゃあ。かみゆ、ゆっくりしてにゃ。`];
+      }
+
+      function changeMoodRandomly(announceInBubble = true) {
+        const candidates = CAT_MOODS.map((_, idx) => idx).filter((idx) => idx !== state.moodIndex);
+        const nextIdx = candidates[Math.floor(Math.random() * candidates.length)];
+        state.moodIndex = nextIdx;
+        renderCatMood();
+
+        if (announceInBubble) {
+          const mood = CAT_MOODS[nextIdx];
+          const pool = getDoingPool(state.currentPeriod, mood.key);
+          say(pickRandomDialogue('moodChange_' + state.currentPeriod + '_' + mood.key, pool));
+        }
+      }
+
+      const PET_EMOJIS = ['💗', '♪', '✨', '🌸', '🐾'];
+
+      function spawnTouchEffects(clientX, clientY) {
+        if (!els.roomStage || !els.touchEffectsLayer) return;
+        const rect = els.roomStage.getBoundingClientRect();
+        const baseX = clientX ? clientX - rect.left : rect.width * 0.5;
+        const baseY = clientY ? clientY - rect.top : rect.height * 0.62;
+
+        for (let i = 0; i < 4; i++) {
+          const span = document.createElement('span');
+          span.className = 'touch-effect-item';
+          span.textContent = PET_EMOJIS[(i + Math.floor(Math.random() * PET_EMOJIS.length)) % PET_EMOJIS.length];
+
+          const offsetX = (Math.random() - 0.5) * 76;
+          const offsetY = (Math.random() - 0.5) * 34;
+          span.style.left = `${Math.max(24, Math.min(rect.width - 24, baseX + offsetX))}px`;
+          span.style.top = `${Math.max(48, Math.min(rect.height - 24, baseY + offsetY))}px`;
+          span.style.animationDelay = `${i * 0.09}s`;
+
+          els.touchEffectsLayer.appendChild(span);
+          setTimeout(() => {
+            span.remove();
+          }, 1300);
+        }
+      }
+
+      function handlePetCat(e) {
+        const clientX = e.clientX || (e.touches && e.touches[0] && e.touches[0].clientX);
+        const clientY = e.clientY || (e.touches && e.touches[0] && e.touches[0].clientY);
+        spawnTouchEffects(clientX, clientY);
+
+        if (els.eyesOpen && els.eyesClosed) {
+          const prevEyesOpenOp = els.eyesOpen.getAttribute('opacity');
+          const prevEyesRelaxedOp = els.eyesRelaxed ? els.eyesRelaxed.getAttribute('opacity') : '0';
+          const prevEyesClosedOp = els.eyesClosed.getAttribute('opacity');
+          els.eyesOpen.setAttribute('opacity', '0');
+          if (els.eyesRelaxed) els.eyesRelaxed.setAttribute('opacity', '0');
+          els.eyesClosed.setAttribute('opacity', '1');
+
+          setTimeout(() => {
+            els.eyesOpen.setAttribute('opacity', prevEyesOpenOp);
+            if (els.eyesRelaxed) els.eyesRelaxed.setAttribute('opacity', prevEyesRelaxedOp);
+            els.eyesClosed.setAttribute('opacity', prevEyesClosedOp);
+          }, 950);
+        }
+
+        say(pickRandomDialogue('pet', DIALOGUES.pet));
+      }
+
+      function handleTalkButton(talkType) {
+        const moodKey = CAT_MOODS[state.moodIndex].key;
+        const periodKey = state.currentPeriod;
+
+        if (talkType === 'greeting') {
+          const pool = DIALOGUES.greeting[periodKey] || DIALOGUES.greeting.day;
+          say(pickRandomDialogue('greeting_' + periodKey, pool));
+        } else if (talkType === 'doing') {
+          const pool = getDoingPool(periodKey, moodKey);
+          say(pickRandomDialogue('doing_' + periodKey + '_' + moodKey, pool));
+        } else if (talkType === 'anxious') {
+          const pool =
+            (DIALOGUES.anxious && DIALOGUES.anxious[periodKey]) ||
+            (DIALOGUES.anxious && DIALOGUES.anxious.day) ||
+            [];
+          say(pickRandomDialogue('anxious_' + periodKey, pool));
+        } else if (talkType === 'chat') {
+          const pool =
+            (DIALOGUES.chat && DIALOGUES.chat[periodKey]) ||
+            (DIALOGUES.chat && DIALOGUES.chat.day) ||
+            [];
+          say(pickRandomDialogue('chat_' + periodKey, pool));
+        } else if (talkType === 'futureMoney') {
+          const pool =
+            (DIALOGUES.futureMoney && DIALOGUES.futureMoney[periodKey]) ||
+            (DIALOGUES.futureMoney && DIALOGUES.futureMoney.day) ||
+            [];
+          say(pickRandomDialogue('futureMoney_' + periodKey, pool));
+        } else if (talkType === 'mumble') {
+          const pool =
+            (DIALOGUES.mumble && DIALOGUES.mumble[periodKey]) ||
+            (DIALOGUES.mumble && DIALOGUES.mumble.day) ||
+            [];
+          say(pickRandomDialogue('mumble_' + periodKey, pool));
+        }
+      }
+
+      function handleMoyaSubmit(e) {
+        e.preventDefault();
+        if (els.moyaInput) els.moyaInput.value = '';
+
+        if (els.moyaInputWrap) {
+          els.moyaInputWrap.classList.remove('moya-puff-out');
+          void els.moyaInputWrap.offsetWidth;
+          els.moyaInputWrap.classList.add('moya-puff-out');
+
+          setTimeout(() => {
+            els.moyaInputWrap.classList.remove('moya-puff-out');
+          }, 680);
+        }
+
+        spawnTouchEffects(null, null);
+        say(pickRandomDialogue('moya', DIALOGUES.moya));
+      }
+
+      let animStartTime = null;
+
+      function animateRoomLoop(timestamp) {
+        if (!animStartTime) animStartTime = timestamp;
+        const elapsed = (timestamp - animStartTime) / 1000;
+
+        const moodKey = CAT_MOODS[state.moodIndex].key;
+        const breath = Math.sin(elapsed * 2.1);
+        const tailSwing = Math.sin(elapsed * 1.7 + 0.6);
+
+        let baseY = 385;
+        let scaleY = 1 + breath * 0.015;
+        let scaleX = 1 - breath * 0.008;
+        let tiltDeg = Math.sin(elapsed * 1.1) * 1.0;
+
+        if (moodKey === 'relaxed') {
+          const slowRelax = Math.sin(elapsed * 1.25);
+          baseY = 387 + slowRelax * 1.5;
+          scaleY = 0.96 + Math.sin(elapsed * 1.4) * 0.018;
+          scaleX = 1.03 - Math.sin(elapsed * 1.4) * 0.01;
+          tiltDeg = slowRelax * 1.6;
+          if (els.catHeadGroup) {
+            els.catHeadGroup.setAttribute(
+              'transform',
+              `translate(${(2 + slowRelax * 2).toFixed(1)}, ${(-35 + Math.abs(slowRelax) * 1.5).toFixed(1)}) rotate(${(4 + slowRelax * 3.5).toFixed(1)})`
+            );
+          }
+        } else if (moodKey === 'stretching') {
+          const stretchWave = Math.sin(elapsed * 2.1);
+          const stretchExtend = (stretchWave + 1) * 0.5;
+          baseY = 385 + stretchExtend * 4.0;
+          scaleY = 0.96 - stretchExtend * 0.035;
+          scaleX = 1.03 + stretchExtend * 0.05;
+          tiltDeg = 4.0 + stretchExtend * 6.0;
+
+          if (els.catBodyGroup) {
+            els.catBodyGroup.setAttribute(
+              'transform',
+              `translate(${(8 + stretchExtend * 6).toFixed(1)}, ${(4 + stretchExtend * 2).toFixed(1)}) rotate(${(8 + stretchExtend * 5).toFixed(1)}) scale(${(1.06 + stretchExtend * 0.04).toFixed(3)}, ${(0.94 - stretchExtend * 0.02).toFixed(3)})`
+            );
+          }
+          if (els.catFrontLeftGroup) {
+            els.catFrontLeftGroup.setAttribute(
+              'transform',
+              `translate(${(8 + stretchExtend * 10).toFixed(1)}, ${(2 - stretchExtend * 3).toFixed(1)}) rotate(${(-32 - stretchExtend * 20).toFixed(1)})`
+            );
+          }
+          if (els.catFrontRightGroup) {
+            els.catFrontRightGroup.setAttribute(
+              'transform',
+              `translate(${(16 + stretchExtend * 14).toFixed(1)}, ${(2 - stretchExtend * 4).toFixed(1)}) rotate(${(-36 - stretchExtend * 24).toFixed(1)})`
+            );
+          }
+          if (els.catHeadGroup) {
+            els.catHeadGroup.setAttribute(
+              'transform',
+              `translate(${(18 + stretchExtend * 7).toFixed(1)}, ${(-26 + stretchExtend * 6).toFixed(1)}) rotate(${(18 + stretchExtend * 10).toFixed(1)})`
+            );
+          }
+        } else if (moodKey === 'window_watching') {
+          // 体は座ったまま動かさず、お顔だけを斜め上（画面から見て右側が上がる向き）でじっと見る穏やかな動き
+          const subtleHold = Math.sin(elapsed * 1.1);
+          baseY = 385 + breath * 0.008 * 10;
+          tiltDeg = 0;
+
+          if (els.catBodyGroup) {
+            els.catBodyGroup.setAttribute('transform', 'translate(0, 0)');
+          }
+          if (els.catHeadGroup) {
+            els.catHeadGroup.setAttribute(
+              'transform',
+              `translate(${(4 + subtleHold * 1.2).toFixed(1)}, ${(-44 + subtleHold * 1.2).toFixed(1)}) rotate(${(-14 + subtleHold * 1.8).toFixed(1)})`
+            );
+          }
+          if (els.eyeLeftPupil) {
+            els.eyeLeftPupil.setAttribute('cx', (-22 + subtleHold * 0.4).toFixed(1));
+          }
+          if (els.eyeRightPupil) {
+            els.eyeRightPupil.setAttribute('cx', (28 + subtleHold * 0.4).toFixed(1));
+          }
+          if (els.catEarRight) {
+            els.catEarRight.setAttribute(
+              'transform',
+              `translate(44, -36) rotate(${(10 + subtleHold * 1.5).toFixed(1)})`
+            );
+          }
+        } else if (moodKey === 'eating') {
+          const phase = elapsed % 5.4;
+          const isPakuPhase = phase < 2.2;
+
+          if (isPakuPhase) {
+            const pakuWave = Math.max(0, Math.sin(phase * Math.PI * 3.2));
+            baseY = 386 + pakuWave * 1.8;
+            tiltDeg = pakuWave * 1.8;
+
+            if (els.catChewMouth) {
+              els.catChewMouth.setAttribute('opacity', '0.92');
+              els.catChewMouth.setAttribute('rx', (5.4 + pakuWave * 3.0).toFixed(1));
+              els.catChewMouth.setAttribute('ry', (1.8 + pakuWave * 4.6).toFixed(1));
+            }
+            if (els.catMouth) {
+              els.catMouth.setAttribute('opacity', '0');
+            }
+            if (els.catHeadGroup) {
+              const headX = 19 + pakuWave * 6.5;
+              const headY = -30 + pakuWave * 7.5;
+              const headRot = 14 + pakuWave * 10;
+              els.catHeadGroup.setAttribute(
+                'transform',
+                `translate(${headX.toFixed(1)}, ${headY.toFixed(1)}) rotate(${headRot.toFixed(1)})`
+              );
+            }
+          } else {
+            const moguWave = Math.sin((phase - 2.2) * Math.PI * 3.0);
+            baseY = 385 + Math.abs(moguWave) * 0.8;
+            tiltDeg = moguWave * 0.8;
+
+            if (els.catChewMouth) {
+              els.catChewMouth.setAttribute('opacity', '0');
+            }
+            if (els.catTongue) {
+              els.catTongue.setAttribute('opacity', '0');
+            }
+            if (els.catMouth) {
+              els.catMouth.setAttribute('opacity', '1');
+              els.catMouth.setAttribute('d', 'M -9 17 Q -4 20 0 16 Q 4 20 9 17');
+              els.catMouth.setAttribute('transform', `translate(0, ${(moguWave * 1.5).toFixed(1)})`);
+            }
+            if (els.catHeadGroup) {
+              const headX = 18;
+              const headY = -32 + moguWave * 1.6;
+              const headRot = 13 + moguWave * 2.0;
+              els.catHeadGroup.setAttribute(
+                'transform',
+                `translate(${headX.toFixed(1)}, ${headY.toFixed(1)}) rotate(${headRot.toFixed(1)})`
+              );
+            }
+          }
+        } else if (moodKey === 'playing') {
+          const playPhase = elapsed % 9.0;
+
+          if (playPhase < 3.2) {
+            const stalkPulse = Math.sin(playPhase * Math.PI * 1.4);
+            baseY = 386;
+            tiltDeg = 4.5 + stalkPulse * 0.8;
+
+            if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
+            if (els.eyesRelaxed) els.eyesRelaxed.setAttribute('opacity', '0');
+            if (els.eyesClosed) els.eyesClosed.setAttribute('opacity', '0');
+
+            if (els.catBodyGroup) {
+              els.catBodyGroup.setAttribute(
+                'transform',
+                `translate(${(14 + stalkPulse * 2).toFixed(1)}, 3) rotate(6)`
+              );
+            }
+            if (els.catFrontRightGroup) {
+              els.catFrontRightGroup.setAttribute('transform', 'translate(10, -2) rotate(-14)');
+            }
+            if (els.catFrontLeftGroup) {
+              els.catFrontLeftGroup.setAttribute('transform', 'translate(4, 0) rotate(-6)');
+            }
+            if (els.catHeadGroup) {
+              els.catHeadGroup.setAttribute(
+                'transform',
+                `translate(${(24 + stalkPulse * 2).toFixed(1)}, ${(-33 + stalkPulse * 1.2).toFixed(1)}) rotate(14)`
+              );
+            }
+            if (els.catEarLeft) {
+              els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-12)');
+            }
+            if (els.catEarRight) {
+              els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(24)');
+            }
+            if (els.propToy) {
+              els.propToy.setAttribute('transform', 'translate(556, 425)');
+            }
+          } else if (playPhase < 6.0) {
+            const wakuHop = Math.abs(Math.sin((playPhase - 3.2) * Math.PI * 3.2));
+            const wakuSide = Math.sin((playPhase - 3.2) * Math.PI * 3.2);
+
+            baseY = 385 - wakuHop * 8;
+            tiltDeg = wakuSide * 4.5;
+
+            if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
+            if (els.eyesRelaxed) els.eyesRelaxed.setAttribute('opacity', '0');
+            if (els.eyesClosed) els.eyesClosed.setAttribute('opacity', '0');
+
+            if (els.catBodyGroup) {
+              els.catBodyGroup.setAttribute(
+                'transform',
+                `translate(${(wakuSide * 3).toFixed(1)}, ${(-wakuHop * 3).toFixed(1)}) scale(${(1 + wakuHop * 0.03).toFixed(3)}, ${(1 - wakuHop * 0.02).toFixed(3)})`
+              );
+            }
+            if (els.catFrontRightGroup) {
+              els.catFrontRightGroup.setAttribute(
+                'transform',
+                `translate(2, ${(-4 - wakuHop * 4).toFixed(1)}) rotate(${(-10 - wakuHop * 8).toFixed(1)})`
+              );
+            }
+            if (els.catFrontLeftGroup) {
+              els.catFrontLeftGroup.setAttribute(
+                'transform',
+                `translate(-2, ${(-4 - wakuHop * 4).toFixed(1)}) rotate(${(10 + wakuHop * 8).toFixed(1)})`
+              );
+            }
+            if (els.catHeadGroup) {
+              els.catHeadGroup.setAttribute(
+                'transform',
+                `translate(${(wakuSide * 4).toFixed(1)}, ${(-43 - wakuHop * 3).toFixed(1)}) rotate(${(wakuSide * 7).toFixed(1)})`
+              );
+            }
+            if (els.catEarLeft) {
+              els.catEarLeft.setAttribute(
+                'transform',
+                `translate(-44, -36) rotate(${(-24 - wakuHop * 6).toFixed(1)})`
+              );
+            }
+            if (els.catEarRight) {
+              els.catEarRight.setAttribute(
+                'transform',
+                `translate(44, -36) rotate(${(24 + wakuHop * 6).toFixed(1)})`
+              );
+            }
+            if (els.propToy) {
+              const wakuBallHop = Math.abs(Math.sin((playPhase - 3.2) * Math.PI * 3.2 - 0.4)) * 12;
+              els.propToy.setAttribute(
+                'transform',
+                `translate(${(545 + wakuSide * 8).toFixed(1)}, ${(425 - wakuBallHop).toFixed(1)})`
+              );
+            }
+          } else {
+            const swatWave = Math.sin((playPhase - 6.0) * Math.PI * 2.6);
+            const swatHit = Math.max(0, swatWave);
+
+            baseY = 385 - swatHit * 4;
+            tiltDeg = swatWave * 3.2;
+
+            if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
+            if (els.eyesRelaxed) els.eyesRelaxed.setAttribute('opacity', '0');
+            if (els.eyesClosed) els.eyesClosed.setAttribute('opacity', '0');
+
+            if (els.catBodyGroup) {
+              els.catBodyGroup.setAttribute(
+                'transform',
+                `translate(${(6 + swatHit * 3).toFixed(1)}, ${(1 - swatHit * 2).toFixed(1)}) rotate(${(3 + swatHit * 2).toFixed(1)})`
+              );
+            }
+            if (els.catFrontRightGroup) {
+              els.catFrontRightGroup.setAttribute(
+                'transform',
+                `translate(${(7 + swatHit * 7).toFixed(1)}, ${(-3 - swatHit * 6).toFixed(1)}) rotate(${(-14 - swatHit * 14).toFixed(1)})`
+              );
+            }
+            if (els.catFrontLeftGroup) {
+              els.catFrontLeftGroup.setAttribute('transform', 'translate(0, 0) rotate(0)');
+            }
+            if (els.catHeadGroup) {
+              els.catHeadGroup.setAttribute(
+                'transform',
+                `translate(${(10 + swatWave * 6).toFixed(1)}, ${(-39 + swatWave * 2).toFixed(1)}) rotate(${(6 + swatWave * 8).toFixed(1)})`
+              );
+            }
+            if (els.catEarLeft) {
+              els.catEarLeft.setAttribute('transform', 'translate(-44, -36) rotate(-20)');
+            }
+            if (els.catEarRight) {
+              els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(22)');
+            }
+            if (els.propToy) {
+              const ballRollX = Math.sin((playPhase - 6.0) * Math.PI * 2.6) * 22 + swatHit * 10;
+              const ballBounce = Math.abs(swatWave) * 22;
+              const ballSpin = (playPhase - 6.0) * 260;
+              els.propToy.setAttribute(
+                'transform',
+                `translate(${(545 + ballRollX).toFixed(1)}, ${(425 - ballBounce).toFixed(1)}) rotate(${ballSpin.toFixed(1)}, 0, 10)`
+              );
+            }
+          }
+        } else if (moodKey === 'sleeping') {
+          baseY = 392;
+          scaleY = 0.96 + breath * 0.016;
+          scaleX = 1.03 - breath * 0.01;
+          tiltDeg = 0;
+        } else if (moodKey === 'dozing') {
+          baseY = 386;
+          tiltDeg = Math.sin(elapsed * 0.9) * 1.8;
+        } else if (moodKey === 'grooming') {
+          const lickWave = Math.sin(elapsed * 5.2);
+          if (els.catFrontLeftGroup) {
+            els.catFrontLeftGroup.setAttribute(
+              'transform',
+              `translate(${(-6 + lickWave * 2).toFixed(1)}, ${(-34 + lickWave * 3).toFixed(1)}) rotate(${(-52 + lickWave * 7).toFixed(1)})`
+            );
+          }
+          if (els.catHeadGroup) {
+            els.catHeadGroup.setAttribute(
+              'transform',
+              `translate(${(-6 + lickWave * 1.5).toFixed(1)}, ${(-35 + lickWave * 1.5).toFixed(1)}) rotate(${(-14 + lickWave * 4).toFixed(1)})`
+            );
+          }
+          if (els.catTongue) {
+            const tongueScale = 0.75 + Math.max(0, lickWave) * 0.35;
+            els.catTongue.setAttribute('transform', `scale(1, ${tongueScale.toFixed(2)})`);
+          }
+          if (els.catMouth) {
+            const mouthShift = lickWave * 1.2;
+            els.catMouth.setAttribute(
+              'transform',
+              `translate(0, ${mouthShift.toFixed(1)})`
+            );
+          }
+        }
+
+        if (els.catMotionRoot) {
+          els.catMotionRoot.setAttribute(
+            'transform',
+            `translate(400, ${baseY.toFixed(2)}) rotate(${tiltDeg.toFixed(2)}) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`
+          );
+        }
+
+        if (els.catTail) {
+          const wakuTailBoost = moodKey === 'playing' ? Math.sin(elapsed * 9.0) * 14 : 0;
+          const tailAngle =
+            tailSwing * (moodKey === 'sleeping' ? 3 : moodKey === 'relaxed' ? 7 : moodKey === 'playing' ? 14 : 11) +
+            wakuTailBoost;
+          els.catTail.setAttribute('transform', `rotate(${tailAngle.toFixed(2)}, 42, 36)`);
+        }
+
+        if ((moodKey === 'sleeping' || moodKey === 'dozing') && els.propZzz) {
+          const zzzFloat = Math.sin(elapsed * 1.8) * 4;
+          els.propZzz.setAttribute('transform', `translate(476, ${(210 + zzzFloat).toFixed(1)})`);
+        }
+
+        requestAnimationFrame(animateRoomLoop);
+      }
+
+      function init() {
+        els.timeButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-time-mode');
+            state.timeMode = mode;
+            renderTimeAtmosphere();
+            const pool = TIME_SWITCH_LINES[mode] || TIME_SWITCH_LINES.day;
+            say(pickRandomDialogue('timeSwitch_' + mode, pool));
+          });
+        });
+
+        if (els.btnChangeMood) {
+          els.btnChangeMood.addEventListener('click', () => {
+            changeMoodRandomly(true);
+          });
+        }
+
+        if (els.catInteractive) {
+          els.catInteractive.addEventListener('click', handlePetCat);
+        }
+
+        els.talkButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const talkType = btn.getAttribute('data-talk');
+            handleTalkButton(talkType);
+          });
+        });
+
+        if (els.moyaForm) {
+          els.moyaForm.addEventListener('submit', handleMoyaSubmit);
+        }
+
+        state.moodIndex = Math.floor(Math.random() * CAT_MOODS.length);
+        renderTimeAtmosphere();
+        renderCatMood();
+
+        const initialGreetingPool = DIALOGUES.greeting[state.currentPeriod] || DIALOGUES.greeting.morning;
+        say(pickRandomDialogue('greeting_' + state.currentPeriod, initialGreetingPool));
+
+        setInterval(() => {
+          if (state.timeMode === 'auto') {
+            const detected = detectPeriodFromClock();
+            if (detected !== state.currentPeriod) {
+              renderTimeAtmosphere();
+            }
+          }
+        }, 60 * 1000);
+
+        setInterval(() => {
+          changeMoodRandomly(false);
+        }, 38 * 1000);
+
+        requestAnimationFrame(animateRoomLoop);
+      }
+
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
