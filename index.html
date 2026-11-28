@@ -3,7 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6efe4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ひだまり猫のおへや" />
   <title>ひだまり猫のおへや</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23fbf1e2'/%3E%3Ccircle cx='60' cy='62' r='42' fill='%23fff4df' opacity='0.9'/%3E%3Cg transform='translate(60, 65)'%3E%3Cpath d='M-34 -12 L-26 -42 L-8 -24 Z' fill='%23fff8ee' stroke='%23dfc8ab' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M34 -12 L26 -42 L8 -24 Z' fill='%23e5b887' stroke='%23d2a474' stroke-width='3' stroke-linejoin='round'/%3E%3Cellipse cx='0' cy='2' rx='36' ry='30' fill='%23fff8ee' stroke='%23dfc8ab' stroke-width='3'/%3E%3Cpath d='M12 -26 Q28 -20 34 -4 Q22 -2 12 -14 Z' fill='%23e5b887' opacity='0.75'/%3E%3Ccircle cx='-13' cy='0' r='4.2' fill='%234b3e35'/%3E%3Ccircle cx='-14.5' cy='-1.8' r='1.5' fill='%23ffffff'/%3E%3Ccircle cx='13' cy='0' r='4.2' fill='%234b3e35'/%3E%3Ccircle cx='11.5' cy='-1.8' r='1.5' fill='%23ffffff'/%3E%3Cellipse cx='-21' cy='8' rx='5.5' ry='3.2' fill='%23f3b6a6' opacity='0.6'/%3E%3Cellipse cx='21' cy='8' rx='5.5' ry='3.2' fill='%23f3b6a6' opacity='0.6'/%3E%3Cpath d='M-3 6 L3 6 L0 10 Z' fill='%23e69d94'/%3E%3Cpath d='M-8 13 Q-4 17 0 12 Q4 17 8 13' fill='none' stroke='%235c4c42' stroke-width='2.3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23fbf1e2'/%3E%3Ccircle cx='90' cy='93' r='64' fill='%23fff4df' opacity='0.92'/%3E%3Cg transform='translate(90, 98)'%3E%3Cpath d='M-51 -18 L-39 -63 L-12 -36 Z' fill='%23fff8ee' stroke='%23dfc8ab' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M51 -18 L39 -63 L12 -36 Z' fill='%23e5b887' stroke='%23d2a474' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cellipse cx='0' cy='3' rx='54' ry='45' fill='%23fff8ee' stroke='%23dfc8ab' stroke-width='4.5'/%3E%3Cpath d='M18 -39 Q42 -30 51 -6 Q33 -3 18 -21 Z' fill='%23e5b887' opacity='0.75'/%3E%3Ccircle cx='-20' cy='0' r='6.2' fill='%234b3e35'/%3E%3Ccircle cx='-22.2' cy='-2.6' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='0' r='6.2' fill='%234b3e35'/%3E%3Ccircle cx='17.8' cy='-2.6' r='2.2' fill='%23ffffff'/%3E%3Cellipse cx='-31' cy='12' rx='8.2' ry='4.8' fill='%23f3b6a6' opacity='0.62'/%3E%3Cellipse cx='31' cy='12' rx='8.2' ry='4.8' fill='%23f3b6a6' opacity="0.62'/%3E%3Cpath d='M-4.5 9 L4.5 9 L0 15 Z' fill='%23e69d94'/%3E%3Cpath d='M-12 19 Q-6 25 0 18 Q6 25 12 19' fill='none' stroke='%235c4c42' stroke-width='3.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"
+  />
   <style>
     *,
     *::before,
@@ -252,12 +265,13 @@
       color: #4e4035;
     }
 
+    /* 下部に吹き出し用のゆとりを持たせたお部屋ステージ */
     .room-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      min-height: 270px;
-      max-height: 410px;
+      aspect-ratio: 10 / 9;
+      min-height: 315px;
+      max-height: 455px;
       border-radius: 20px;
       overflow: hidden;
       border: 1px solid #e3d3bc;
@@ -267,22 +281,21 @@
 
     @media (min-width: 640px) {
       .room-stage {
-        aspect-ratio: 16 / 10;
-        min-height: 350px;
-        max-height: 460px;
+        aspect-ratio: 16 / 11;
+        min-height: 380px;
+        max-height: 500px;
         border-radius: 24px;
       }
     }
 
-    /* 猫の下（おへや下部）から上へ向かってふわっと出る吹き出し */
     .speech-bubble-wrap {
       position: absolute;
-      bottom: 10px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 22;
-      width: 92%;
-      max-width: 450px;
+      width: 96%;
+      max-width: 580px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -297,10 +310,11 @@
 
     .speech-bubble {
       position: relative;
+      width: 100%;
       background-color: rgba(255, 253, 249, 0.97);
       border: 1px solid #e5d4bc;
-      border-radius: 16px;
-      padding: 8px 28px 8px 12px;
+      border-radius: 15px;
+      padding: 7px 26px 7px 11px;
       text-align: center;
       box-shadow: 0 6px 18px -6px rgba(107, 88, 70, 0.18);
       cursor: pointer;
@@ -308,6 +322,9 @@
 
     @media (min-width: 640px) {
       .speech-bubble {
+        width: auto;
+        min-width: 280px;
+        max-width: 560px;
         border-radius: 18px;
         padding: 9px 32px 9px 14px;
       }
@@ -321,12 +338,12 @@
       border-left: 1px solid #e5d4bc;
       border-top: 1px solid #e5d4bc;
       transform: rotate(45deg);
-      margin: -14px auto 4px;
+      margin: -13px auto 3px;
     }
 
     .speech-close-btn {
       position: absolute;
-      top: 5px;
+      top: 4px;
       right: 6px;
       width: 18px;
       height: 18px;
@@ -348,8 +365,8 @@
 
     .speech-text {
       margin: 0;
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 11.5px;
+      line-height: 1.42;
       color: #54463b;
       font-weight: 600;
     }
@@ -690,8 +707,8 @@
 
         <svg
           id="room-svg"
-          viewBox="0 0 800 560"
-          preserveAspectRatio="xMidYMid slice"
+          viewBox="0 0 800 620"
+          preserveAspectRatio="xMidYMid meet"
           role="img"
           aria-label="お部屋の中でくつろぐかわいい猫のイラスト"
         >
@@ -733,24 +750,24 @@
             </linearGradient>
           </defs>
 
-          <rect x="0" y="0" width="800" height="360" fill="url(#wallGrad)" class="svg-smooth" />
+          <rect x="0" y="0" width="800" height="335" fill="url(#wallGrad)" class="svg-smooth" />
 
           <g id="window-group">
-            <rect x="445" y="54" width="265" height="220" rx="22" fill="url(#skyGrad)" class="svg-smooth" />
+            <rect x="445" y="48" width="265" height="205" rx="22" fill="url(#skyGrad)" class="svg-smooth" />
             <g id="sky-celestials" class="svg-smooth"></g>
             <path
               id="distant-hill"
-              d="M445 244 Q510 208 578 232 T710 220 L710 274 L445 274 Z"
+              d="M445 224 Q510 190 578 214 T710 202 L710 253 L445 253 Z"
               fill="#decbb2"
               opacity="0.65"
               class="svg-smooth"
             />
-            <rect x="445" y="54" width="265" height="220" rx="22" fill="none" stroke="#d5be9e" stroke-width="10" />
-            <line x1="578" y1="54" x2="578" y2="274" stroke="#d5be9e" stroke-width="7" />
-            <line x1="445" y1="164" x2="710" y2="164" stroke="#d5be9e" stroke-width="7" />
-            <rect x="434" y="270" width="287" height="14" rx="7" fill="#dec6a5" />
+            <rect x="445" y="48" width="265" height="205" rx="22" fill="none" stroke="#d5be9e" stroke-width="10" />
+            <line x1="578" y1="48" x2="578" y2="253" stroke="#d5be9e" stroke-width="7" />
+            <line x1="445" y1="150" x2="710" y2="150" stroke="#d5be9e" stroke-width="7" />
+            <rect x="434" y="249" width="287" height="14" rx="7" fill="#dec6a5" />
 
-            <g transform="translate(476, 234)">
+            <g transform="translate(476, 214)">
               <path d="M8 22 L34 22 L30 36 L12 36 Z" fill="#d49b72" />
               <rect x="6" y="18" width="30" height="5" rx="2.5" fill="#deaa82" />
               <path d="M21 18 Q13 6 8 10 Q15 16 21 18 Z" fill="#9fb899" />
@@ -759,34 +776,34 @@
             </g>
           </g>
 
-          <polygon id="sunbeam-poly" points="455,65 705,65 760,415 310,415" fill="url(#sunbeamGrad)" class="svg-smooth" />
-          <rect id="night-overlay" x="0" y="0" width="800" height="560" fill="#272438" opacity="0" pointer-events="none" class="svg-smooth" />
-          <rect id="evening-overlay" x="0" y="0" width="800" height="560" fill="#e89a64" opacity="0" pointer-events="none" class="svg-smooth" />
+          <polygon id="sunbeam-poly" points="455,58 705,58 760,385 310,385" fill="url(#sunbeamGrad)" class="svg-smooth" />
+          <rect id="night-overlay" x="0" y="0" width="800" height="620" fill="#272438" opacity="0" pointer-events="none" class="svg-smooth" />
+          <rect id="evening-overlay" x="0" y="0" width="800" height="620" fill="#e89a64" opacity="0" pointer-events="none" class="svg-smooth" />
 
-          <rect x="0" y="354" width="800" height="206" fill="url(#floorGrad)" class="svg-smooth" />
-          <rect x="0" y="348" width="800" height="10" fill="#e7d7be" />
+          <rect x="0" y="330" width="800" height="290" fill="url(#floorGrad)" class="svg-smooth" />
+          <rect x="0" y="324" width="800" height="10" fill="#e7d7be" />
 
           <g id="room-props">
-            <rect x="55" y="128" width="142" height="10" rx="5" fill="#d8c0a0" />
-            <path d="M74 138 L74 156 M176 138 L176 156" stroke="#cbb08e" stroke-width="5" stroke-linecap="round" />
-            <rect x="76" y="100" width="36" height="28" rx="6" fill="#f7e6d2" stroke="#d8be9f" stroke-width="2" />
-            <path d="M112 106 Q122 106 122 114 Q122 122 112 122" fill="none" stroke="#d8be9f" stroke-width="2.5" stroke-linecap="round" />
-            <rect x="126" y="106" width="16" height="22" rx="3" fill="#c9b49c" />
-            <rect x="144" y="110" width="15" height="18" rx="3" fill="#d9a982" />
+            <rect x="55" y="120" width="142" height="10" rx="5" fill="#d8c0a0" />
+            <path d="M74 130 L74 148 M176 130 L176 148" stroke="#cbb08e" stroke-width="5" stroke-linecap="round" />
+            <rect x="76" y="92" width="36" height="28" rx="6" fill="#f7e6d2" stroke="#d8be9f" stroke-width="2" />
+            <path d="M112 98 Q122 98 122 106 Q122 114 112 114" fill="none" stroke="#d8be9f" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="126" y="98" width="16" height="22" rx="3" fill="#c9b49c" />
+            <rect x="144" y="102" width="15" height="18" rx="3" fill="#d9a982" />
 
-            <ellipse cx="145" cy="392" rx="68" ry="24" fill="#e5c8a3" />
-            <ellipse cx="145" cy="386" rx="64" ry="20" fill="#f2dfc4" />
-            <circle cx="145" cy="386" r="5" fill="#d7b68e" />
+            <ellipse cx="145" cy="364" rx="68" ry="22" fill="#e5c8a3" />
+            <ellipse cx="145" cy="358" rx="64" ry="18" fill="#f2dfc4" />
+            <circle cx="145" cy="358" r="5" fill="#d7b68e" />
           </g>
 
           <g id="rug-group">
-            <ellipse cx="420" cy="414" rx="255" ry="56" fill="#c9b193" opacity="0.35" />
-            <ellipse cx="420" cy="408" rx="248" ry="50" fill="url(#rugGrad)" stroke="#e4d2b7" stroke-width="3" />
-            <ellipse cx="420" cy="408" rx="218" ry="39" fill="none" stroke="#eadac0" stroke-width="2" stroke-dasharray="10 8" />
+            <ellipse cx="420" cy="384" rx="255" ry="52" fill="#c9b193" opacity="0.35" />
+            <ellipse cx="420" cy="378" rx="248" ry="46" fill="url(#rugGrad)" stroke="#e4d2b7" stroke-width="3" />
+            <ellipse cx="420" cy="378" rx="218" ry="36" fill="none" stroke="#eadac0" stroke-width="2" stroke-dasharray="10 8" />
           </g>
 
           <g id="action-props" class="svg-smooth">
-            <g id="prop-bowl" transform="translate(525, 396)" opacity="0" class="svg-smooth">
+            <g id="prop-bowl" transform="translate(525, 366)" opacity="0" class="svg-smooth">
               <ellipse cx="28" cy="24" rx="28" ry="10" fill="#d8be9e" />
               <path d="M2 12 Q2 25 28 25 Q54 25 54 12 Z" fill="#f7ead7" stroke="#d5b895" stroke-width="2" />
               <ellipse cx="28" cy="12" rx="26" ry="7" fill="#e8cfa8" />
@@ -796,14 +813,14 @@
               <circle cx="25" cy="14" r="2.8" fill="#c88a55" />
             </g>
 
-            <g id="prop-toy" transform="translate(545, 397)" opacity="0" class="svg-smooth">
+            <g id="prop-toy" transform="translate(545, 367)" opacity="0" class="svg-smooth">
               <ellipse cx="0" cy="26" rx="18" ry="6" fill="#c8b092" opacity="0.45" />
               <circle cx="0" cy="10" r="16" fill="#e69d73" stroke="#cf8258" stroke-width="2" />
               <path d="M-12 2 Q0 12 12 2" fill="none" stroke="#fff5e6" stroke-width="2.2" stroke-linecap="round" />
               <path d="M-10 18 Q2 8 13 17" fill="none" stroke="#fff5e6" stroke-width="2.2" stroke-linecap="round" />
             </g>
 
-            <g id="prop-zzz" transform="translate(476, 198)" opacity="0" class="svg-smooth">
+            <g id="prop-zzz" transform="translate(476, 178)" opacity="0" class="svg-smooth">
               <text x="0" y="0" fill="#8b7662" font-size="18" font-weight="700">z</text>
               <text x="15" y="-14" fill="#8b7662" font-size="22" font-weight="700">z</text>
               <text x="33" y="-30" fill="#8b7662" font-size="25" font-weight="700">Z</text>
@@ -811,9 +828,9 @@
           </g>
 
           <g id="cat-interactive" role="button" tabindex="-1" aria-label="猫をなでる">
-            <ellipse cx="400" cy="422" rx="92" ry="16" fill="#c7ae8f" opacity="0.48" />
+            <ellipse cx="400" cy="390" rx="92" ry="15" fill="#c7ae8f" opacity="0.48" />
 
-            <g id="cat-motion-root" transform="translate(400, 355)">
+            <g id="cat-motion-root" transform="translate(400, 325)">
               <path
                 id="cat-tail"
                 d="M 42 40 C 88 44, 114 14, 100 -14 C 92 -28, 78 -22, 84 -8 C 88 2, 74 20, 40 24 Z"
@@ -1004,9 +1021,9 @@
             </g>
           </g>
 
-          <g transform="translate(650, 412)">
-            <ellipse cx="42" cy="22" rx="54" ry="20" fill="#d9be9c" />
-            <ellipse cx="42" cy="17" rx="50" ry="17" fill="#efe0ca" />
+          <g transform="translate(650, 380)">
+            <ellipse cx="42" cy="20" rx="54" ry="18" fill="#d9be9c" />
+            <ellipse cx="42" cy="15" rx="50" ry="15" fill="#efe0ca" />
           </g>
         </svg>
 
@@ -1752,10 +1769,10 @@
             { offset: '100%', color: '#efe2ce' }
           ];
           celestialsHtml = `
-            <circle cx="515" cy="108" r="24" fill="#f7c873" opacity="0.9" />
-            <circle cx="515" cy="108" r="32" fill="#f9d896" opacity="0.35" />
-            <ellipse cx="642" cy="102" rx="28" ry="10" fill="#ffffff" opacity="0.72" />
-            <ellipse cx="659" cy="104" rx="20" ry="8" fill="#ffffff" opacity="0.72" />
+            <circle cx="515" cy="98" r="22" fill="#f7c873" opacity="0.9" />
+            <circle cx="515" cy="98" r="30" fill="#f9d896" opacity="0.35" />
+            <ellipse cx="642" cy="92" rx="28" ry="9" fill="#ffffff" opacity="0.72" />
+            <ellipse cx="659" cy="94" rx="20" ry="7.5" fill="#ffffff" opacity="0.72" />
           `;
           hillColor = '#d8c8ae';
           beamColor = '#fff1c7';
@@ -1771,10 +1788,10 @@
             { offset: '100%', color: '#f1e5d2' }
           ];
           celestialsHtml = `
-            <circle cx="662" cy="94" r="22" fill="#f8d27a" opacity="0.88" />
-            <ellipse cx="520" cy="100" rx="34" ry="12" fill="#ffffff" opacity="0.85" />
-            <ellipse cx="542" cy="102" rx="24" ry="9" fill="#ffffff" opacity="0.85" />
-            <ellipse cx="615" cy="130" rx="24" ry="8" fill="#ffffff" opacity="0.7" />
+            <circle cx="662" cy="86" r="20" fill="#f8d27a" opacity="0.88" />
+            <ellipse cx="520" cy="90" rx="34" ry="11" fill="#ffffff" opacity="0.85" />
+            <ellipse cx="542" cy="92" rx="24" ry="8.5" fill="#ffffff" opacity="0.85" />
+            <ellipse cx="615" cy="118" rx="24" ry="7.5" fill="#ffffff" opacity="0.7" />
           `;
           hillColor = '#c5d4c2';
           beamColor = '#fff8df';
@@ -1790,9 +1807,9 @@
             { offset: '100%', color: '#e8d2b6' }
           ];
           celestialsHtml = `
-            <circle cx="545" cy="184" r="28" fill="#f29b68" opacity="0.85" />
-            <circle cx="545" cy="184" r="38" fill="#f7b786" opacity="0.35" />
-            <ellipse cx="645" cy="114" rx="30" ry="9" fill="#fce0c5" opacity="0.75" />
+            <circle cx="545" cy="166" r="26" fill="#f29b68" opacity="0.85" />
+            <circle cx="545" cy="166" r="35" fill="#f7b786" opacity="0.35" />
+            <ellipse cx="645" cy="102" rx="30" ry="8.5" fill="#fce0c5" opacity="0.75" />
           `;
           hillColor = '#b99687';
           beamColor = '#ffbe88';
@@ -1809,12 +1826,12 @@
             { offset: '100%', color: '#cfc3b4' }
           ];
           celestialsHtml = `
-            <circle cx="652" cy="104" r="21" fill="#fff2cc" opacity="0.95" />
-            <circle cx="660" cy="99" r="18" fill="#464f75" opacity="0.9" />
-            <circle cx="505" cy="88" r="2.2" fill="#fff6d6" opacity="0.85" />
-            <circle cx="548" cy="122" r="1.8" fill="#fff6d6" opacity="0.75" />
-            <circle cx="612" cy="138" r="2.4" fill="#fff6d6" opacity="0.8" />
-            <circle cx="486" cy="142" r="1.6" fill="#fff6d6" opacity="0.7" />
+            <circle cx="652" cy="94" r="19" fill="#fff2cc" opacity="0.95" />
+            <circle cx="659" cy="89" r="16" fill="#464f75" opacity="0.9" />
+            <circle cx="505" cy="80" r="2.2" fill="#fff6d6" opacity="0.85" />
+            <circle cx="548" cy="110" r="1.8" fill="#fff6d6" opacity="0.75" />
+            <circle cx="612" cy="124" r="2.4" fill="#fff6d6" opacity="0.8" />
+            <circle cx="486" cy="128" r="1.6" fill="#fff6d6" opacity="0.7" />
           `;
           hillColor = '#4a5273';
           beamColor = '#d8e0ff';
@@ -1831,13 +1848,13 @@
             { offset: '100%', color: '#bfb4a7' }
           ];
           celestialsHtml = `
-            <circle cx="648" cy="106" r="19" fill="#f5e9c6" opacity="0.86" />
-            <circle cx="655" cy="102" r="16" fill="#2e3452" opacity="0.92" />
-            <circle cx="495" cy="86" r="1.8" fill="#f7eed2" opacity="0.7" />
-            <circle cx="534" cy="110" r="2.2" fill="#f7eed2" opacity="0.8" />
-            <circle cx="566" cy="82" r="1.5" fill="#f7eed2" opacity="0.65" />
-            <circle cx="604" cy="146" r="1.8" fill="#f7eed2" opacity="0.75" />
-            <circle cx="482" cy="132" r="1.5" fill="#f7eed2" opacity="0.65" />
+            <circle cx="648" cy="96" r="18" fill="#f5e9c6" opacity="0.86" />
+            <circle cx="655" cy="92" r="15" fill="#2e3452" opacity="0.92" />
+            <circle cx="495" cy="78" r="1.8" fill="#f7eed2" opacity="0.7" />
+            <circle cx="534" cy="100" r="2.2" fill="#f7eed2" opacity="0.8" />
+            <circle cx="566" cy="74" r="1.5" fill="#f7eed2" opacity="0.65" />
+            <circle cx="604" cy="130" r="1.8" fill="#f7eed2" opacity="0.75" />
+            <circle cx="482" cy="118" r="1.5" fill="#f7eed2" opacity="0.65" />
           `;
           hillColor = '#343b59';
           beamColor = '#c5d0fa';
@@ -2053,7 +2070,7 @@
         if (!els.roomStage || !els.touchEffectsLayer) return;
         const rect = els.roomStage.getBoundingClientRect();
         const baseX = clientX ? clientX - rect.left : rect.width * 0.5;
-        const baseY = clientY ? clientY - rect.top : rect.height * 0.52;
+        const baseY = clientY ? clientY - rect.top : rect.height * 0.45;
 
         for (let i = 0; i < 4; i++) {
           const span = document.createElement('span');
@@ -2063,7 +2080,7 @@
           const offsetX = (Math.random() - 0.5) * 76;
           const offsetY = (Math.random() - 0.5) * 34;
           span.style.left = `${Math.max(24, Math.min(rect.width - 24, baseX + offsetX))}px`;
-          span.style.top = `${Math.max(40, Math.min(rect.height - 48, baseY + offsetY))}px`;
+          span.style.top = `${Math.max(36, Math.min(rect.height - 68, baseY + offsetY))}px`;
           span.style.animationDelay = `${i * 0.09}s`;
 
           els.touchEffectsLayer.appendChild(span);
@@ -2161,14 +2178,14 @@
         const breath = Math.sin(elapsed * 2.1);
         const tailSwing = Math.sin(elapsed * 1.7 + 0.6);
 
-        let baseY = 355;
+        let baseY = 325;
         let scaleY = 1 + breath * 0.015;
         let scaleX = 1 - breath * 0.008;
         let tiltDeg = Math.sin(elapsed * 1.1) * 1.0;
 
         if (moodKey === 'relaxed') {
           const slowRelax = Math.sin(elapsed * 1.25);
-          baseY = 357 + slowRelax * 1.5;
+          baseY = 327 + slowRelax * 1.5;
           scaleY = 0.96 + Math.sin(elapsed * 1.4) * 0.018;
           scaleX = 1.03 - Math.sin(elapsed * 1.4) * 0.01;
           tiltDeg = slowRelax * 1.6;
@@ -2181,7 +2198,7 @@
         } else if (moodKey === 'stretching') {
           const stretchWave = Math.sin(elapsed * 2.1);
           const stretchExtend = (stretchWave + 1) * 0.5;
-          baseY = 355 + stretchExtend * 4.0;
+          baseY = 325 + stretchExtend * 4.0;
           scaleY = 0.96 - stretchExtend * 0.035;
           scaleX = 1.03 + stretchExtend * 0.05;
           tiltDeg = 4.0 + stretchExtend * 6.0;
@@ -2212,7 +2229,7 @@
           }
         } else if (moodKey === 'window_watching') {
           const subtleHold = Math.sin(elapsed * 1.1);
-          baseY = 355 + breath * 0.008 * 10;
+          baseY = 325 + breath * 0.008 * 10;
           tiltDeg = 0;
 
           if (els.catBodyGroup) {
@@ -2242,7 +2259,7 @@
 
           if (isPakuPhase) {
             const pakuWave = Math.max(0, Math.sin(phase * Math.PI * 3.2));
-            baseY = 356 + pakuWave * 1.8;
+            baseY = 326 + pakuWave * 1.8;
             tiltDeg = pakuWave * 1.8;
 
             if (els.catChewMouth) {
@@ -2264,7 +2281,7 @@
             }
           } else {
             const moguWave = Math.sin((phase - 2.2) * Math.PI * 3.0);
-            baseY = 355 + Math.abs(moguWave) * 0.8;
+            baseY = 325 + Math.abs(moguWave) * 0.8;
             tiltDeg = moguWave * 0.8;
 
             if (els.catChewMouth) {
@@ -2293,7 +2310,7 @@
 
           if (playPhase < 3.2) {
             const stalkPulse = Math.sin(playPhase * Math.PI * 1.4);
-            baseY = 356;
+            baseY = 326;
             tiltDeg = 4.5 + stalkPulse * 0.8;
 
             if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
@@ -2325,13 +2342,13 @@
               els.catEarRight.setAttribute('transform', 'translate(44, -36) rotate(24)');
             }
             if (els.propToy) {
-              els.propToy.setAttribute('transform', 'translate(556, 397)');
+              els.propToy.setAttribute('transform', 'translate(556, 367)');
             }
           } else if (playPhase < 6.0) {
             const wakuHop = Math.abs(Math.sin((playPhase - 3.2) * Math.PI * 3.2));
             const wakuSide = Math.sin((playPhase - 3.2) * Math.PI * 3.2);
 
-            baseY = 355 - wakuHop * 8;
+            baseY = 325 - wakuHop * 8;
             tiltDeg = wakuSide * 4.5;
 
             if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
@@ -2378,14 +2395,14 @@
               const wakuBallHop = Math.abs(Math.sin((playPhase - 3.2) * Math.PI * 3.2 - 0.4)) * 12;
               els.propToy.setAttribute(
                 'transform',
-                `translate(${(545 + wakuSide * 8).toFixed(1)}, ${(397 - wakuBallHop).toFixed(1)})`
+                `translate(${(545 + wakuSide * 8).toFixed(1)}, ${(367 - wakuBallHop).toFixed(1)})`
               );
             }
           } else {
             const swatWave = Math.sin((playPhase - 6.0) * Math.PI * 2.6);
             const swatHit = Math.max(0, swatWave);
 
-            baseY = 355 - swatHit * 4;
+            baseY = 325 - swatHit * 4;
             tiltDeg = swatWave * 3.2;
 
             if (els.eyesOpen) els.eyesOpen.setAttribute('opacity', '1');
@@ -2425,17 +2442,17 @@
               const ballSpin = (playPhase - 6.0) * 260;
               els.propToy.setAttribute(
                 'transform',
-                `translate(${(545 + ballRollX).toFixed(1)}, ${(397 - ballBounce).toFixed(1)}) rotate(${ballSpin.toFixed(1)}, 0, 10)`
+                `translate(${(545 + ballRollX).toFixed(1)}, ${(367 - ballBounce).toFixed(1)}) rotate(${ballSpin.toFixed(1)}, 0, 10)`
               );
             }
           }
         } else if (moodKey === 'sleeping') {
-          baseY = 362;
+          baseY = 332;
           scaleY = 0.96 + breath * 0.016;
           scaleX = 1.03 - breath * 0.01;
           tiltDeg = 0;
         } else if (moodKey === 'dozing') {
-          baseY = 356;
+          baseY = 326;
           tiltDeg = Math.sin(elapsed * 0.9) * 1.8;
         } else if (moodKey === 'grooming') {
           const lickWave = Math.sin(elapsed * 5.2);
@@ -2481,7 +2498,7 @@
 
         if ((moodKey === 'sleeping' || moodKey === 'dozing') && els.propZzz) {
           const zzzFloat = Math.sin(elapsed * 1.8) * 4;
-          els.propZzz.setAttribute('transform', `translate(476, ${(198 + zzzFloat).toFixed(1)})`);
+          els.propZzz.setAttribute('transform', `translate(476, ${(178 + zzzFloat).toFixed(1)})`);
         }
 
         requestAnimationFrame(animateRoomLoop);
